@@ -1,12 +1,12 @@
 [gd_scene format=4 uid="uid://ewhirpnihbn2"]
 
 [ext_resource type="Material" uid="uid://dh547tixw8dyb" path="res://Assets/Levels/1/glass_cup.tres" id="3_myvm1"]
-[ext_resource type="Script" uid="uid://cloh2m0ryie65" path="res://Scenes/bed.gd" id="3_np2xp"]
+[ext_resource type="Script" uid="uid://cloh2m0ryie65" path="res://Script/levels/main/bed.gd" id="3_np2xp"]
 [ext_resource type="Material" uid="uid://dsrsohb8usicp" path="res://Assets/Levels/1/couch.tres" id="3_p3ir5"]
-[ext_resource type="Script" uid="uid://b0ds8bo6wgda3" path="res://Script/door.gd" id="4_myvm1"]
+[ext_resource type="Script" uid="uid://b0ds8bo6wgda3" path="res://Script/levels/main/door.gd" id="4_myvm1"]
 [ext_resource type="PackedScene" uid="uid://ciorfwit3pmup" path="res://Assets/Levels/1/kitchen_2.blend" id="5_np2xp"]
-[ext_resource type="Script" uid="uid://b2khofn3dmgyb" path="res://Script/light_switch.gd" id="5_w7jjh"]
-[ext_resource type="Script" uid="uid://gv24aeyg4b0p" path="res://Scenes/banana.gd" id="7_w7jjh"]
+[ext_resource type="Script" uid="uid://b2khofn3dmgyb" path="res://Script/levels/main/light_switch.gd" id="5_w7jjh"]
+[ext_resource type="Script" uid="uid://gv24aeyg4b0p" path="res://Script/levels/2/banana.gd" id="7_w7jjh"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_58wgy"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)

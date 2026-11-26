@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://dx20012i7mklj"]
 
-[ext_resource type="PackedScene" uid="uid://yg4puxho81q7" path="res://Scenes/player.tscn" id="1_y2yxb"]
-[ext_resource type="Script" uid="uid://d1ygdtj64jhyj" path="res://Scenes/map_2.gd" id="2_vijbk"]
+[ext_resource type="PackedScene" uid="uid://yg4puxho81q7" path="res://Scenes/other/player.tscn" id="1_u8gj8"]
+[ext_resource type="Script" uid="uid://d1ygdtj64jhyj" path="res://Script/levels/2/map_2.gd" id="2_y48j8"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vijbk"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -110,8 +110,7 @@ environment = SubResource("Environment_ya2e4")
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
 shadow_enabled = true
 
-[node name="Player" parent="." unique_id=1484013096 instance=ExtResource("1_y2yxb")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2865803, 0)
+[node name="Player" parent="." unique_id=1484013096 instance=ExtResource("1_u8gj8")]
 metadata/Speed = 0
 metadata/JumpVelocity = 0
 
@@ -141,7 +140,7 @@ visible_characters = 0
 visible_ratio = 0.0
 
 [node name="map" type="Node3D" parent="." unique_id=877101941]
-script = ExtResource("2_vijbk")
+script = ExtResource("2_y48j8")
 
 [node name="bananas" type="Node3D" parent="map" unique_id=77865131]
 
