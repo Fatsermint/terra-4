@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://yg4puxho81q7"]
 
-[ext_resource type="Script" uid="uid://c1iq5s8vu3wj3" path="res://Script/levels/other/player.gd" id="1_v0iea"]
-[ext_resource type="Script" uid="uid://c83lve5x5srlq" path="res://Script/levels/other/playerScreenItemUI.gd" id="2_cvnsp"]
+[ext_resource type="Script" uid="uid://c1iq5s8vu3wj3" path="res://Script/levels/other/player.gd" id="1_hg0vu"]
+[ext_resource type="Script" uid="uid://c83lve5x5srlq" path="res://Script/levels/other/playerScreenItemUI.gd" id="2_nt2dv"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g1hc3"]
 radius = 0.16552734
@@ -84,7 +84,7 @@ _data = {
 }
 
 [node name="CharacterBody3D" type="CharacterBody3D" unique_id=1484013096]
-script = ExtResource("1_v0iea")
+script = ExtResource("1_hg0vu")
 metadata/Player = true
 metadata/SelfControl = true
 metadata/Speed = 4
@@ -145,7 +145,7 @@ offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
 horizontal_alignment = 1
-script = ExtResource("2_cvnsp")
+script = ExtResource("2_nt2dv")
 
 [node name="Eyes" type="Control" parent="head/Camera3D" unique_id=1578659455]
 layout_mode = 3

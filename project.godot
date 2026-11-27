@@ -14,6 +14,10 @@ config/name="Terra 4"
 run/main_scene="uid://crwdlutrmqx0l"
 config/features=PackedStringArray("4.7", "Forward Plus")
 
+[autoload]
+
+GlobalScript="*uid://dhh44btektqoy"
+
 [display]
 
 window/stretch/mode="canvas_items"

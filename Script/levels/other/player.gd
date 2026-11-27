@@ -66,7 +66,7 @@ func banana_slip():
 	print("read")
 	eye_colorRect.visible = true
 	await get_tree().create_timer(1.5).timeout
-	get_tree().change_scene_to_file("uid://dx20012i7mklj")
+	GlobalScript.ChangeScene("uid://dx20012i7mklj")
 func wake_up():
 	print("A")
 	var tween = create_tween()

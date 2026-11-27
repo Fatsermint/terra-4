@@ -27,7 +27,7 @@ func _process(delta: float) -> void:
 		await showText("uurghh..")
 		await showText("I guess I can teleport you back")
 		await showText("Just a second you litle bean")
-		get_tree().change_scene_to_file("res://Scenes/main.tscn")
+		GlobalScript.ChangeScene("uid://crwdlutrmqx0l")
 		
 		
 	if player.global_position.x <= finishLoc * -1:
