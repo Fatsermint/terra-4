@@ -68,9 +68,11 @@ func banana_slip():
 	await get_tree().create_timer(1.5).timeout
 	GlobalScript.ChangeScene("uid://dx20012i7mklj")
 func wake_up():
-	print("A")
 	var tween = create_tween()
 	tween.set_parallel(true)
 	tween.tween_property(self, "position", Vector3(-4.232, 1.694, -3.212), 1)
 	tween.tween_property(self, "rotation", Vector3(-90, 0, -0), 1)
 	
+func sit(pos):
+	var tween = create_tween()
+	tween.tween_property(self, "position", pos, 1)

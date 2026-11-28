@@ -6,4 +6,5 @@ func _on_see():
 	pass
 	
 func _on_click():
-	PLAYER.wake_up()
+	var player = get_tree().get_first_node_in_group("player")
+	player.wake_up()

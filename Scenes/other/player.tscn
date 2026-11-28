@@ -83,7 +83,7 @@ _data = {
 &"wake_up": SubResource("Animation_vgqql")
 }
 
-[node name="CharacterBody3D" type="CharacterBody3D" unique_id=1484013096]
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=1484013096 groups=["player"]]
 script = ExtResource("1_hg0vu")
 metadata/Player = true
 metadata/SelfControl = true

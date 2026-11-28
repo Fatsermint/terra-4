@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://cloh2m0ryie65" path="res://Script/levels/main/bed.gd" id="3_np2xp"]
 [ext_resource type="Material" uid="uid://dsrsohb8usicp" path="res://Assets/Levels/1/couch.tres" id="3_p3ir5"]
 [ext_resource type="Script" uid="uid://b0ds8bo6wgda3" path="res://Script/levels/main/door.gd" id="4_myvm1"]
+[ext_resource type="Script" uid="uid://buacs626pk6aq" path="res://Scenes/main/couch.gd" id="5_hlj8l"]
 [ext_resource type="PackedScene" uid="uid://ciorfwit3pmup" path="res://Assets/Levels/1/kitchen_2.blend" id="5_np2xp"]
 [ext_resource type="Script" uid="uid://b2khofn3dmgyb" path="res://Script/levels/main/light_switch.gd" id="5_w7jjh"]
 [ext_resource type="Script" uid="uid://gv24aeyg4b0p" path="res://Script/levels/2/banana.gd" id="7_w7jjh"]
@@ -2296,8 +2297,10 @@ shape = SubResource("ConcavePolygonShape3D_wcnou")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="CSGCombiner3D/House/Furniture/frontDoor" unique_id=1833422132]
 libraries/ = SubResource("AnimationLibrary_natfk")
 
-[node name="couch" type="Node3D" parent="CSGCombiner3D/House/Furniture" unique_id=2012703962]
+[node name="couch" type="Node3D" parent="CSGCombiner3D/House/Furniture" unique_id=2012703962 groups=["IntrestingObj"]]
+script = ExtResource("5_hlj8l")
 metadata/Name = "Couch"
+metadata/sit = true
 
 [node name="Cube" type="MeshInstance3D" parent="CSGCombiner3D/House/Furniture/couch" unique_id=439065786 groups=["IntrestingObj"]]
 transform = Transform3D(-0.1, 0, 8.742278e-09, 0, 0.1, 0, -8.742278e-09, 0, -0.1, 4, 1.1999996, 2.7000003)
@@ -2308,6 +2311,16 @@ mesh = SubResource("ArrayMesh_myvm1")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CSGCombiner3D/House/Furniture/couch/Cube/StaticBody3D" unique_id=1776286553]
 shape = SubResource("ConcavePolygonShape3D_p3ir5")
+
+[node name="sit1" type="Node3D" parent="CSGCombiner3D/House/Furniture/couch" unique_id=52237516]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -1)
+metadata/used = false
+metadata/SitPlace = true
+
+[node name="sit2" type="Node3D" parent="CSGCombiner3D/House/Furniture/couch" unique_id=838924304]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 3.8398986)
+metadata/used = false
+metadata/SitPlace = true
 
 [node name="light" type="Node3D" parent="CSGCombiner3D/House/Furniture" unique_id=142460358]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 3.9, -3.1000001)
@@ -2438,7 +2451,7 @@ mesh = SubResource("ArrayMesh_pwqop")
 [node name="Objects" type="Node3D" parent="CSGCombiner3D/House" unique_id=1476215635]
 
 [node name="banana" type="Node3D" parent="CSGCombiner3D/House/Objects" unique_id=1200770660]
-transform = Transform3D(-4.371139e-09, -0.1, 0, 0.1, -4.371139e-09, 0, 0, 0, 0.1, -0.7, 0.47454748, -1.1)
+transform = Transform3D(-4.371139e-09, -0.1, 0, 0.1, -4.371139e-09, 0, 0, 0, 0.1, 2.5140426, 0.47454748, -1.1)
 script = ExtResource("7_w7jjh")
 metadata/Name = "Banana"
 
