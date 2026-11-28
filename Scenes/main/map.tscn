@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" uid="uid://ciorfwit3pmup" path="res://Assets/Levels/1/kitchen_2.blend" id="5_np2xp"]
 [ext_resource type="Script" uid="uid://b2khofn3dmgyb" path="res://Script/levels/main/light_switch.gd" id="5_w7jjh"]
 [ext_resource type="Script" uid="uid://gv24aeyg4b0p" path="res://Script/levels/2/banana.gd" id="7_w7jjh"]
+[ext_resource type="Script" uid="uid://b1nhqek3mttgg" path="res://Scenes/main/monitor.gd" id="8_ylbdi"]
+[ext_resource type="Script" uid="uid://5tibr4gcnssh" path="res://Scenes/main/monitor_screen.gd" id="9_d3bvj"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_58wgy"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -2050,6 +2052,9 @@ shadow_mesh = SubResource("ArrayMesh_j1fmv")
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_8fj8g"]
 data = PackedVector3Array(-4, -2.23, 0.29999998, -4, 2.23, -0.29999998, -4, 2.23, 0.29999998, -4, -2.23, 0.29999998, -4, -2.23, -0.29999998, -4, 2.23, -0.29999998, -4, -2.23, -0.29999998, 4, 2.23, -0.29999998, -4, 2.23, -0.29999998, -4, -2.23, -0.29999998, 4, -2.23, -0.29999998, 4, 2.23, -0.29999998, 4, -2.23, -0.29999998, 4, 2.23, 0.29999998, 4, 2.23, -0.29999998, 4, -2.23, -0.29999998, 4, -2.23, 0.29999998, 4, 2.23, 0.29999998, 3.7069, 1.9368999, 0.29999998, -3.7069, 1.9368999, 0.1601, -3.7069, 1.9368999, 0.29999998, 3.7069, 1.9368999, 0.29999998, 3.7069, 1.9368999, 0.1601, -3.7069, 1.9368999, 0.1601, -4, -2.23, -0.29999998, 4, -2.23, 0.29999998, 4, -2.23, -0.29999998, -4, -2.23, -0.29999998, -4, -2.23, 0.29999998, 4, -2.23, 0.29999998, 4, 2.23, -0.29999998, -4, 2.23, 0.29999998, -4, 2.23, -0.29999998, 4, 2.23, -0.29999998, 4, 2.23, 0.29999998, -4, 2.23, 0.29999998, -3.7069, -1.9368999, 0.29999998, -4, 2.23, 0.29999998, -3.7069, 1.9368999, 0.29999998, -3.7069, 1.9368999, 0.29999998, -4, 2.23, 0.29999998, 4, 2.23, 0.29999998, -3.7069, -1.9368999, 0.29999998, -4, -2.23, 0.29999998, -4, 2.23, 0.29999998, -3.7069, 1.9368999, 0.29999998, 4, 2.23, 0.29999998, 3.7069, 1.9368999, 0.29999998, 3.7069, -1.9368999, 0.29999998, -4, -2.23, 0.29999998, -3.7069, -1.9368999, 0.29999998, 3.7069, 1.9368999, 0.29999998, 4, 2.23, 0.29999998, 4, -2.23, 0.29999998, 3.7069, -1.9368999, 0.29999998, 4, -2.23, 0.29999998, -4, -2.23, 0.29999998, 3.7069, 1.9368999, 0.29999998, 4, -2.23, 0.29999998, 3.7069, -1.9368999, 0.29999998, 3.7069, -1.9368999, 0.1601, -3.7069, 1.9368999, 0.1601, 3.7069, 1.9368999, 0.1601, 3.7069, -1.9368999, 0.1601, -3.7069, -1.9368999, 0.1601, -3.7069, 1.9368999, 0.1601, 3.7069, -1.9368999, 0.29999998, 3.7069, 1.9368999, 0.1601, 3.7069, 1.9368999, 0.29999998, 3.7069, -1.9368999, 0.29999998, 3.7069, -1.9368999, 0.1601, 3.7069, 1.9368999, 0.1601, -3.7069, -1.9368999, 0.29999998, 3.7069, -1.9368999, 0.1601, 3.7069, -1.9368999, 0.29999998, -3.7069, -1.9368999, 0.29999998, -3.7069, -1.9368999, 0.1601, 3.7069, -1.9368999, 0.1601, -3.7069, 1.9368999, 0.29999998, -3.7069, -1.9368999, 0.1601, -3.7069, -1.9368999, 0.29999998, -3.7069, 1.9368999, 0.29999998, -3.7069, 1.9368999, 0.1601, -3.7069, -1.9368999, 0.1601)
 
+[sub_resource type="ViewportTexture" id="ViewportTexture_5ivno"]
+viewport_path = NodePath("CSGCombiner3D/House/Furniture/monitor/Sprite3D/SubViewport")
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k8hpb"]
 resource_name = "Material.001"
 cull_mode = 2
@@ -2792,7 +2797,8 @@ mesh = SubResource("ArrayMesh_d3bvj")
 shape = SubResource("ConcavePolygonShape3D_sp4tc")
 
 [node name="monitor" type="Node3D" parent="CSGCombiner3D/House/Furniture" unique_id=879254715 groups=["IntrestingObj"]]
-transform = Transform3D(-0.1, 0, -8.742278e-09, 0, 0.1, 0, 8.742278e-09, 0, -0.1, -3.1129622, 1.6099998, 0.70426697)
+transform = Transform3D(-0.1, 0, -8.742278e-09, 0, 0.1, 0, 8.742278e-09, 0, -0.1, -3.162291, 1.6099998, 0.44871324)
+script = ExtResource("8_ylbdi")
 metadata/Name = "Monitor"
 
 [node name="Cube" type="MeshInstance3D" parent="CSGCombiner3D/House/Furniture/monitor" unique_id=570087056]
@@ -2821,6 +2827,40 @@ mesh = SubResource("ArrayMesh_mm1wb")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CSGCombiner3D/House/Furniture/monitor/Cube_002/StaticBody3D" unique_id=1217246725]
 shape = SubResource("ConcavePolygonShape3D_8fj8g")
+
+[node name="Sprite3D" type="Sprite3D" parent="CSGCombiner3D/House/Furniture/monitor" unique_id=625496]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6771717, -0.2390008)
+texture = SubResource("ViewportTexture_5ivno")
+
+[node name="SubViewport" type="SubViewport" parent="CSGCombiner3D/House/Furniture/monitor/Sprite3D" unique_id=160553584]
+size = Vector2i(742, 387)
+
+[node name="monitorScreen" type="Control" parent="CSGCombiner3D/House/Furniture/monitor/Sprite3D/SubViewport" unique_id=387082663]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("9_d3bvj")
+
+[node name="HomeScreen" type="HBoxContainer" parent="CSGCombiner3D/House/Furniture/monitor/Sprite3D/SubViewport/monitorScreen" unique_id=2045597334]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="CSGCombiner3D/House/Furniture/monitor/Sprite3D/SubViewport/monitorScreen/HomeScreen" unique_id=1825488854]
+layout_mode = 2
+text = "Type password"
+
+[node name="LineEdit" type="LineEdit" parent="CSGCombiner3D/House/Furniture/monitor/Sprite3D/SubViewport/monitorScreen/HomeScreen" unique_id=784214782]
+layout_mode = 2
+secret = true
+
+[node name="sit1" type="Node3D" parent="CSGCombiner3D/House/Furniture/monitor" unique_id=608322603]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04599762, -5.000001, 4.8752384)
+metadata/used = false
+metadata/SitPlace = true
 
 [node name="mouse" type="Node3D" parent="CSGCombiner3D/House/Furniture" unique_id=987322920 groups=["IntrestingObj"]]
 transform = Transform3D(-0.1, 0, -8.742278e-09, 0, 0.1, 0, 8.742278e-09, 0, -0.1, -4.0870123, 1.3823091, 0.13883579)

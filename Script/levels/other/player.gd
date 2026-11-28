@@ -15,6 +15,7 @@ func _ready() -> void:
 	beforeSittingLoc = self.global_position
 	self.global_position = Vector3(0,3,0)
 	#wake_up()
+
 func _unhandled_input(event: InputEvent) -> void:
 	if self.get_meta("RotateHead"):
 		if event is InputEventMouseMotion:
