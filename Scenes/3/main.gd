@@ -14,6 +14,11 @@ func _ready() -> void:
 			Z += 5
 		var copied = copyPad.duplicate()
 		$CSGCombiner3D.add_child(copied)
+		copied.visible = true
 		X+=5
 		copyPad.global_position = Vector3(X, Y, Z)
-	player.global_position = Vector3(0,20,0)
+	
+	player.global_position = Vector3(25,20,25)
+func _process(delta: float) -> void:
+	if player.global_position.y < -15:
+		get_tree().reload_current_scene()

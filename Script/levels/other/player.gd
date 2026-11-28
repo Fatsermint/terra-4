@@ -13,6 +13,7 @@ var SENSITIVITY = 0.0025
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	beforeSittingLoc = self.global_position
+	self.global_position = Vector3(0,3,0)
 	#wake_up()
 func _unhandled_input(event: InputEvent) -> void:
 	if self.get_meta("RotateHead"):
