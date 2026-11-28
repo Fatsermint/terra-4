@@ -16,5 +16,6 @@ func _on_click():
 	if self.get_meta("sit"):
 		for child in self.get_children():
 			if child.has_meta("SitPlace"):
+				print(child.name)
 				player.sit(child.global_position)
 				

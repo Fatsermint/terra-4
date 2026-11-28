@@ -1,5 +1,5 @@
 extends CharacterBody3D
-
+var beforeSittingLoc
 var jumps = 1
 var SPEED = 3
 var JUMP_VELOCITY = 3.5
@@ -14,7 +14,7 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	self.global_position = Vector3(0,2,0)
 func _unhandled_input(event: InputEvent) -> void:
-	if self.get_meta("SelfControl"):
+	if self.get_meta("RotateHead"):
 		if event is InputEventMouseMotion:
 			self.rotate_y(-event.relative.x * SENSITIVITY)
 			camera.rotate_x(-event.relative.y * SENSITIVITY)
@@ -25,7 +25,13 @@ func _physics_process(delta: float) -> void:
 	JUMP_VELOCITY = self.get_meta("JumpVelocity")
 	SENSITIVITY = self.get_meta("Sensitivity")
 	
+	
+	if Input.is_action_just_pressed("escape"):
+			var tween = create_tween()
+			tween.tween_property(self, "position", beforeSittingLoc, 0.4)
+			self.set_meta("SelfControl", true)
 	if self.get_meta("SelfControl"):
+		
 		
 		# Add the gravity.
 		if not is_on_floor():
@@ -74,5 +80,11 @@ func wake_up():
 	tween.tween_property(self, "rotation", Vector3(-90, 0, -0), 1)
 	
 func sit(pos):
+	beforeSittingLoc = self.global_position
 	var tween = create_tween()
-	tween.tween_property(self, "position", pos, 1)
+	tween.set_parallel(true)
+	tween.tween_property(self, "position", pos, 0.5)
+	#tween.tween_property(self, "rotation", pos, 0.5)
+	
+	self.set_meta("SelfControl", false)
+	self.set_meta("RotateHead", true)
