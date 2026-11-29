@@ -10,4 +10,7 @@ func action():
 	animation.play("hold")
 	camera.current = true
 	$AnimationPlayer.play("ice_drop")
+	await get_tree().create_timer(2).timeout
+	GlobalScript.ChangeScene("uid://r2apln1uwkqd")
+	print("Aaaaaaaaaaaaa")
 	
