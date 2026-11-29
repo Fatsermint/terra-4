@@ -2056,7 +2056,7 @@ data = PackedVector3Array(-4, -2.23, 0.29999998, -4, 2.23, -0.29999998, -4, 2.23
 viewport_path = NodePath("CSGCombiner3D/House/Furniture/monitor/Sprite3D/SubViewport")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_5ivno"]
-size = Vector3(0.7385254, 0.38476563, 0.10913086)
+size = Vector3(0.81622314, 0.4293213, 0.10913086)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k8hpb"]
 resource_name = "Material.001"
@@ -2457,6 +2457,7 @@ shape = SubResource("ConcavePolygonShape3D_x5dfk")
 transform = Transform3D(-0.1, 0, 8.742278e-09, 0, 0.1, 0, -8.742278e-09, 0, -0.1, -4.6000004, 0.39999944, -4.6)
 script = ExtResource("3_np2xp")
 metadata/Name = "Bed"
+metadata/Sit = true
 
 [node name="Cylinder" type="MeshInstance3D" parent="CSGCombiner3D/House/Furniture/bed" unique_id=1893331037]
 transform = Transform3D(0.5, 0, 0, 0, 2, 0, 0, 0, 0.5, 1, 2, 0)
@@ -2511,6 +2512,11 @@ mesh = SubResource("ArrayMesh_wpvg5")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CSGCombiner3D/House/Furniture/bed/Cube_001/StaticBody3D" unique_id=2052491878]
 shape = SubResource("ConcavePolygonShape3D_078fj")
+
+[node name="sit1" type="Node3D" parent="CSGCombiner3D/House/Furniture/bed" unique_id=825245742]
+transform = Transform3D(0.99939084, 0, 0.03489949, 0, 1, 0, -0.03489949, 0, 0.99939084, -2.6835976, 1.2074866, -2.611805)
+metadata/used = false
+metadata/SitPlace = true
 
 [node name="door" type="Node3D" parent="CSGCombiner3D/House/Furniture" unique_id=1510473108 groups=["IntrestingObj"]]
 transform = Transform3D(-3.059797e-09, 0, 0.07, 0, 0.07, 0, -0.07, 0, -3.059797e-09, -1.6, 0.42, -1.9)
@@ -2839,7 +2845,7 @@ texture = SubResource("ViewportTexture_5ivno")
 transform = Transform3D(-10, 0, 8.7422774e-07, 0, 10, 0, -8.7422774e-07, 0, -10, -3.182373, -0.25917816, 0.04639578)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CSGCombiner3D/House/Furniture/monitor/Sprite3D/Area3D" unique_id=901385899]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32247257, 0.023762703, 0.015014648)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33263493, 0.026997566, 0.015014648)
 shape = SubResource("BoxShape3D_5ivno")
 
 [node name="SubViewport" type="SubViewport" parent="CSGCombiner3D/House/Furniture/monitor/Sprite3D" unique_id=160553584]
@@ -2893,6 +2899,20 @@ text = "Cat pictures"
 underline = 2
 uri = "https://www.youtube.com./watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1"
 
+[node name="HBoxContainer" type="HBoxContainer" parent="CSGCombiner3D/House/Furniture/monitor/Sprite3D/SubViewport/monitorScreen/Desktop" unique_id=984284336]
+layout_mode = 2
+size_flags_vertical = 10
+offset_transform_enabled = true
+offset_transform_position = Vector2(46, 236)
+offset_transform_scale = Vector2(2, 2)
+
+[node name="Button" type="Button" parent="CSGCombiner3D/House/Furniture/monitor/Sprite3D/SubViewport/monitorScreen/Desktop/HBoxContainer" unique_id=1069467513]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+action_mode = 0
+text = "Lock"
+
 [node name="sit1" type="Node3D" parent="CSGCombiner3D/House/Furniture/monitor" unique_id=608322603]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04599762, -5.000001, 4.8752384)
 metadata/used = false
@@ -2914,7 +2934,7 @@ shape = SubResource("ConcavePolygonShape3D_k4df7")
 [node name="Objects" type="Node3D" parent="CSGCombiner3D/House" unique_id=1476215635]
 
 [node name="banana" type="Node3D" parent="CSGCombiner3D/House/Objects" unique_id=1200770660]
-transform = Transform3D(-4.371139e-09, -0.1, 0, 0.1, -4.371139e-09, 0, 0, 0, 0.1, 2.5140426, 0.47454748, -1.1)
+transform = Transform3D(-4.371139e-09, -0.1, 0, 0.1, -4.371139e-09, 0, 0, 0, 0.1, -2.17043, 0.47454748, 3.297501)
 script = ExtResource("7_w7jjh")
 metadata/Name = "Banana"
 
@@ -2946,4 +2966,5 @@ directional_shadow_max_distance = 50.0
 
 [connection signal="input_event" from="CSGCombiner3D/House/Furniture/monitor/Sprite3D/Area3D" to="CSGCombiner3D/House/Furniture/monitor/Sprite3D/SubViewport/monitorScreen" method="_on_area_3d_input_event"]
 [connection signal="pressed" from="CSGCombiner3D/House/Furniture/monitor/Sprite3D/SubViewport/monitorScreen/HomeScreen/Button" to="CSGCombiner3D/House/Furniture/monitor/Sprite3D/SubViewport/monitorScreen" method="_on_button_pressed"]
+[connection signal="pressed" from="CSGCombiner3D/House/Furniture/monitor/Sprite3D/SubViewport/monitorScreen/Desktop/HBoxContainer/Button" to="CSGCombiner3D/House/Furniture/monitor/Sprite3D/SubViewport/monitorScreen" method="_on_button_lock_pressed"]
 [connection signal="body_entered" from="CSGCombiner3D/House/Objects/banana/htibox" to="CSGCombiner3D/House/Objects/banana" method="_on_htibox_body_entered"]

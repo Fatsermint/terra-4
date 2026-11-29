@@ -9,8 +9,6 @@ var password = "a"
 func _ready() -> void:
 	lock()
 
-
-
 func lock():
 	home_screen.visible = true
 func focus(focus):
@@ -27,9 +25,6 @@ func focus(focus):
 	elif focus == false:
 		#self.grab_focus()
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-		
-
-
 
 func _on_button_pressed() -> void:
 
@@ -47,3 +42,6 @@ func _on_area_3d_input_event(camera: Node, event: InputEvent, event_position: Ve
 		var newEvent = event.duplicate()
 		newEvent.position = a * Vector2(sub_viewport.size)
 		sub_viewport.push_input(newEvent)
+func _on_button_lock_pressed() -> void:
+	desktop.visible = false
+	home_screen.visible = true

@@ -6,15 +6,15 @@ var JUMP_VELOCITY = 3.5
 var SENSITIVITY = 0.0025
 @onready var camera: Camera3D = $head/Camera3D
 @onready var head: Node3D = $head
-@onready var animationPlayer: AnimationPlayer = $AnimationPlayer
+@onready var animationPlayer: AnimationPlayer = $Node3D/AnimationPlayer
 @onready var eye_colorRect: ColorRect = $head/Camera3D/Eyes/ColorRect
 
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	beforeSittingLoc = self.global_position
-	self.global_position = Vector3(0,3,0)
-	#wake_up()
+	self.global_position = self.get_meta("StartPos")
+
 
 func _unhandled_input(event: InputEvent) -> void:
 	if self.get_meta("RotateHead"):
@@ -77,10 +77,22 @@ func banana_slip():
 	await get_tree().create_timer(1.5).timeout
 	GlobalScript.ChangeScene("uid://dx20012i7mklj")
 func wake_up():
-	var tween = create_tween()
-	tween.set_parallel(true)
-	tween.tween_property(self, "position", Vector3(-4.232, 1.694, -3.212), 1)
-	tween.tween_property(self, "rotation", Vector3(-90, 0, -0), 1)
+	$Node3D.global_position = self.global_position
+	self.set_meta("SelfControl", false)
+	self.set_meta("RotateHead", false)
+	
+
+
+	self.set_meta("SelfControl", true)
+	self.set_meta("RotateHead", true)
+	#var tween = create_tween()
+	#tween.set_parallel(true)
+	#tween.tween_property(self, "rotation")
+	#self.global_position = Vector3(-4.18, 1.5, -4.429)
+	#self.global_rotation_degrees = Vector3(-90,180,0)
+	#tween.set_parallel(true)
+	#tween.tween_property(self, "global_position", Vector3(-4.2, 1.6, -3.2), 1)
+	#tween.tween_property(self, "global_rotation", Vector3(-90, 0, -0), 1)
 	
 func sit(pos):
 	beforeSittingLoc = self.global_position
