@@ -8,5 +8,8 @@ func _on_click():
 	elif opened == false:
 		$AnimationPlayer.play(self.get_meta("Animation"))
 		opened = true
+	if self.name == "frontDoor":
+		$AnimationPlayer.speed_scale = 0.1
+		$"../frontDoor/ice".action()
 func _on_see():
 	pass
