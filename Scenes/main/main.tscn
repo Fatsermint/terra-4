@@ -10,6 +10,3 @@ metadata/StartPos = Vector3(-4.18, 1.596, -4.429)
 
 [node name="Map" parent="." unique_id=948496651 instance=ExtResource("2_4etoo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0006246567, -0.0012593269, 0.001232624)
-
-[node name="Node3D" type="Node3D" parent="." unique_id=1958394987]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.633663, 1.5959203, -4.429395)

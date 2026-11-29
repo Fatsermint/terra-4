@@ -10,10 +10,19 @@ func _on_click():
 	if self.get_meta("Sit"):
 		for child in self.get_children():
 			if child.has_meta("SitPlace"):
-				print(child.name)
-				player.sit(child.global_position)
+				self.set_meta("Sit", false)
+				player.sit(child.global_position, Vector3(-2.75, 2, -3.5))
 func _ready() -> void:
 	var player = get_tree().get_first_node_in_group("player")
-	await get_tree().create_timer(0.5).timeout
-	player.wake_up()
 	
+	player.eyes(false)
+	
+	_on_click()
+	await get_tree().create_timer(0.5).timeout
+	player.eyes(true)
+	
+func _process(delta: float) -> void:
+	var player = get_tree().get_first_node_in_group("player")
+	
+	if player.get_meta("Sitting") == false:
+		self.set_meta("Sit", true)

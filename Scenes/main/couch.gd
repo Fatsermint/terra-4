@@ -16,6 +16,12 @@ func _on_click():
 	if self.get_meta("sit"):
 		for child in self.get_children():
 			if child.has_meta("SitPlace"):
+				self.set_meta("sit", false)
 				print(child.name)
-				player.sit(child.global_position)
+				player.sit(child.global_position, null)
 				
+func _process(delta: float) -> void:
+	var player = get_tree().get_first_node_in_group("player")
+	
+	if player.get_meta("Sitting") == false:
+		self.set_meta("sit", true)
