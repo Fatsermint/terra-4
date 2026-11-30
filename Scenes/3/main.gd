@@ -32,5 +32,3 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if player.global_position.y < -15:
 		get_tree().reload_current_scene()
-	if $CSGCombiner3D.get_child_count() <2:
-		GlobalScript.ChangeScene("uid://crwdlutrmqx0l")
