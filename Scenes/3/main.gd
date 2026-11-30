@@ -32,3 +32,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if player.global_position.y < -15:
 		get_tree().reload_current_scene()
+	if $CSGCombiner3D.get_child_count() < 6:
+		print("jihuu")
+		player.get_meta("SelfControl", false)
+		Label
