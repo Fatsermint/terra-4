@@ -33,7 +33,11 @@ func _physics_process(delta: float) -> void:
 			var tween = create_tween()
 			tween.tween_property(self, "position", beforeSittingLoc, 0.4)
 			self.set_meta("SelfControl", true)
+			self.set_meta("RotateHead", true)
 			self.set_meta("Sitting", false)
+			self.set_meta("Screen", false)
+			
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 			
 	if self.get_meta("SelfControl"):
 		
@@ -87,15 +91,6 @@ func wake_up():
 
 	self.set_meta("SelfControl", true)
 	self.set_meta("RotateHead", true)
-	#var tween = create_tween()
-	#tween.set_parallel(true)
-	#tween.tween_property(self, "rotation")
-	#self.global_position = Vector3(-4.18, 1.5, -4.429)
-	#self.global_rotation_degrees = Vector3(-90,180,0)
-	#tween.set_parallel(true)
-	#tween.tween_property(self, "global_position", Vector3(-4.2, 1.6, -3.2), 1)
-	#tween.tween_property(self, "global_rotation", Vector3(-90, 0, -0), 1)
-	
 func sit(pos, upValue):
 	if not upValue == null:
 		beforeSittingLoc = upValue
