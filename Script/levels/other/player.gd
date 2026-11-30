@@ -39,6 +39,7 @@ func _physics_process(delta: float) -> void:
 			
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 			
+	
 	if self.get_meta("SelfControl"):
 		
 		
@@ -74,6 +75,8 @@ func _physics_process(delta: float) -> void:
 			
 		
 		move_and_slide()
+		
+
 func banana_slip():
 	self.set_meta("SelfControl", false)
 	animationPlayer.play("banana_slip")

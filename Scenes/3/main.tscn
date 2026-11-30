@@ -15,6 +15,10 @@ sky_material = SubResource("ProceduralSkyMaterial_1hebi")
 background_mode = 2
 sky = SubResource("Sky_3b81r")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lsuoe"]
+albedo_color = Color(0.23529412, 0.4862745, 1, 1)
+metallic = 1.0
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_7xwby"]
 
 [sub_resource type="Animation" id="Animation_dofnf"]
@@ -95,6 +99,7 @@ use_collision = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
 visible = false
 size = Vector3(5, 0.1, 5)
+material = SubResource("StandardMaterial3D_lsuoe")
 script = ExtResource("2_dofnf")
 
 [node name="Area3D" type="Area3D" parent="CSGCombiner3D/CSGBox3D" unique_id=1804046402]
@@ -117,7 +122,35 @@ metadata/JumpVelocity = 10
 metadata/Jumps = 2
 
 [node name="Label" type="Label" parent="." unique_id=1681487333]
-offset_right = 40.0
-offset_bottom = 23.0
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -34.0
+offset_right = 20.0
+offset_bottom = -11.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "You need to break all the ice without falling to the void"
+horizontal_alignment = 1
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="Label2" type="Label" parent="." unique_id=84628444]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Press space if you are ready"
+horizontal_alignment = 1
 
 [connection signal="body_entered" from="CSGCombiner3D/CSGBox3D/Area3D" to="CSGCombiner3D/CSGBox3D" method="_on_area_3d_body_entered"]

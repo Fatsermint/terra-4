@@ -1,5 +1,6 @@
 extends Node3D
 @onready var player: CharacterBody3D = $Player
+@onready var label: Label = $Label
 
 @onready var copyPad: CSGBox3D = $CSGCombiner3D/CSGBox3D
 var Y = -0.05
@@ -19,6 +20,17 @@ func _ready() -> void:
 		copyPad.global_position = Vector3(X, Y, Z)
 	
 	player.global_position = Vector3(25,20,25)
+	player.set_meta("SelfControl", false)
+	label.visible = true
+	var tween = create_tween()
+	tween.tween_property(label, "visible_ratio", 1,1)
+	$Label2.visible = true
+	await Input.is_action_just_pressed("jump")
+	
+	player.set_meta("SelfControl", true)
+	
 func _process(delta: float) -> void:
 	if player.global_position.y < -15:
 		get_tree().reload_current_scene()
+	if $CSGCombiner3D.get_child_count() <2:
+		GlobalScript.ChangeScene("uid://crwdlutrmqx0l")
