@@ -83,8 +83,8 @@ func banana_slip():
 	await animationPlayer.animation_finished
 	print("read")
 	eye_colorRect.visible = true
-	await get_tree().create_timer(1.5).timeout
-	GlobalScript.ChangeScene("uid://dx20012i7mklj")
+
+	GlobalScript.ChangeScene("uid://dx20012i7mklj", 1.5)
 func wake_up():
 	$Node3D.global_position = self.global_position
 	self.set_meta("SelfControl", false)

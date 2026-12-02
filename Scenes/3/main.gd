@@ -6,7 +6,10 @@ extends Node3D
 var Y = -0.05
 var X = 0
 var Z = 0
-
+signal input
+func _input(event: InputEvent) -> void:
+	if event.is_pressed() and not event.is_echo():
+		input.emit()
 func _ready() -> void:
 	
 	for i in 100:
@@ -25,14 +28,14 @@ func _ready() -> void:
 	var tween = create_tween()
 	tween.tween_property(label, "visible_ratio", 1,1)
 	$Label2.visible = true
-	await Input.is_action_just_pressed("jump")
+	await input
+	$Label.visible = false
+	$Label2.visible = false
 	
 	player.set_meta("SelfControl", true)
 	
 func _process(delta: float) -> void:
 	if player.global_position.y < -15:
 		get_tree().reload_current_scene()
-	if $CSGCombiner3D.get_child_count() < 6:
-		print("jihuu")
+	if $CSGCombiner3D.get_child_count() < 5:
 		player.get_meta("SelfControl", false)
-		Label
