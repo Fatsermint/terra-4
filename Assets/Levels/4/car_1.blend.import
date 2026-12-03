@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://30xi670l8p3x"
-path="res://.godot/imported/car_1.blend-a81dc80125b3a443541e2848753bc19e.scn"
+path="res://.godot/imported/car_1.blend-224b52649c0eef71f46bf62992822ca3.scn"
 
 [deps]
 
-source_file="res://Assets/Levels/1/car_1.blend"
-dest_files=["res://.godot/imported/car_1.blend-a81dc80125b3a443541e2848753bc19e.scn"]
+source_file="res://Assets/Levels/4/car_1.blend"
+dest_files=["res://.godot/imported/car_1.blend-224b52649c0eef71f46bf62992822ca3.scn"]
 
 [params]
 
