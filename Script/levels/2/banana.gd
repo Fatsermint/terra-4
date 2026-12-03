@@ -11,3 +11,4 @@ func _on_clikc():
 func _on_htibox_body_entered(body: Node3D) -> void:
 	if body.get_meta("Player") == true:
 		body.banana_slip()
+		self.queue_free()

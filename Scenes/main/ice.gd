@@ -11,3 +11,4 @@ func action():
 	camera.current = true
 	$AnimationPlayer.play("ice_drop")
 	GlobalScript.ChangeScene("uid://r2apln1uwkqd",2)
+	self.queue_free()
