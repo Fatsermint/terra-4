@@ -13,4 +13,7 @@ func make_cars():
 		var pos = snappedi(randi_range(-8,8), 3)
 		dub.global_position = Vector3(pos,0.675,50)
 		dub.set_meta("Speed", randi_range(10,15)+ pos*0.2)
+		dub.set_meta("Driving", true)
+		dub.visible = true
+
 	
