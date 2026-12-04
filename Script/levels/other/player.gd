@@ -40,7 +40,7 @@ func _physics_process(delta: float) -> void:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 			
 	
-	if self.get_meta("SelfControl"):
+	if self.get_meta("SelfControl", true) == true:
 		
 		
 		# Add the gravity.
@@ -75,7 +75,7 @@ func _physics_process(delta: float) -> void:
 			
 		
 		move_and_slide()
-		
+
 
 func banana_slip():
 	self.set_meta("SelfControl", false)
@@ -83,14 +83,7 @@ func banana_slip():
 	await animationPlayer.animation_finished
 	print("read")
 	eye_colorRect.visible = true
-
 	GlobalScript.ChangeScene("uid://dx20012i7mklj", 1.5)
-#func wake_up():
-#	$Node3D.global_position = self.global_position
-#	self.set_meta("SelfControl", false)
-#	self.set_meta("RotateHead", false)
-#	self.set_meta("SelfControl", true)
-#	self.set_meta("RotateHead", true)
 func sit(pos, upValue):
 	if not upValue == null:
 		beforeSittingLoc = upValue
@@ -102,7 +95,6 @@ func sit(pos, upValue):
 	self.set_meta("SelfControl", false)
 	self.set_meta("RotateHead", true)
 	self.set_meta("Sitting", true)
-	
 func eyes(value):
 	if value == true:
 		camera.current = true
@@ -114,6 +106,6 @@ func lay_on_ground(speed):
 	var multiplier = animationPlayer.get_animation("lay_down").length * speed
 	animationPlayer.play("lay_down")
 	animationPlayer.speed_scale = multiplier
-	await animationPlayer.is_playing() == false
-	self.global_rotation = Vector3(0,90,0)
-	self.global_position.y += 1
+	await animationPlayer.animation_finished
+	#self.global_rotation = Vector3(0,90,0)
+	self.global_position.y += -0.9

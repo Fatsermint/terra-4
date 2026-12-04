@@ -4,6 +4,8 @@ extends Node3D
 @onready var cars: Node3D = $cars
 var dead = false
 func _ready() -> void:
+	var player = get_tree().get_first_node_in_group("player")
+	player.set_meta("SelfControl", true)
 	make_cars()
 func make_cars():
 	while true:
@@ -17,3 +19,9 @@ func make_cars():
 		dub.visible = true
 
 	
+func die():
+	dead = true
+	var player = get_tree().get_first_node_in_group("player")
+	player.set_meta("SelfControl", false)
+func get_status():
+	return dead
