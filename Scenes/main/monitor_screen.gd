@@ -5,7 +5,7 @@ extends Control
 @onready var home_screen: HBoxContainer = $HomeScreen
 @onready var desktop: GridContainer = $Desktop
 
-var password = "a"
+var password = "terra"
 func _ready() -> void:
 	lock()
 
@@ -19,11 +19,8 @@ func focus(focus):
 		var event = InputEventMouseMotion.new()
 		event.position = line_edit.get_rect().get_center()
 		sub_viewport.push_input(event, true)
-		
 		line_edit.grab_focus()
-
 	elif focus == false:
-		#self.grab_focus()
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _on_button_pressed() -> void:

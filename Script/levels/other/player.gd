@@ -107,5 +107,5 @@ func lay_on_ground(speed):
 	animationPlayer.play("lay_down")
 	animationPlayer.speed_scale = multiplier
 	await animationPlayer.animation_finished
-	#self.global_rotation = Vector3(0,90,0)
+
 	self.global_position.y += -0.9
