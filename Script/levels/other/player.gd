@@ -85,15 +85,12 @@ func banana_slip():
 	eye_colorRect.visible = true
 
 	GlobalScript.ChangeScene("uid://dx20012i7mklj", 1.5)
-func wake_up():
-	$Node3D.global_position = self.global_position
-	self.set_meta("SelfControl", false)
-	self.set_meta("RotateHead", false)
-	
-
-
-	self.set_meta("SelfControl", true)
-	self.set_meta("RotateHead", true)
+#func wake_up():
+#	$Node3D.global_position = self.global_position
+#	self.set_meta("SelfControl", false)
+#	self.set_meta("RotateHead", false)
+#	self.set_meta("SelfControl", true)
+#	self.set_meta("RotateHead", true)
 func sit(pos, upValue):
 	if not upValue == null:
 		beforeSittingLoc = upValue
@@ -111,3 +108,12 @@ func eyes(value):
 		camera.current = true
 	elif value == false:
 		camera.current = false
+func lay_on_ground(speed):
+	self.set_meta("SelfControl", false)
+	
+	var multiplier = animationPlayer.get_animation("lay_down").length * speed
+	animationPlayer.play("lay_down")
+	animationPlayer.speed_scale = multiplier
+	await animationPlayer.is_playing() == false
+	self.global_rotation = Vector3(0,90,0)
+	self.global_position.y += 1

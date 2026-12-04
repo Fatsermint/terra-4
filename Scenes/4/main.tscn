@@ -542,6 +542,7 @@ material = SubResource("StandardMaterial3D_bofya")
 
 [node name="CharacterBody3D" parent="." unique_id=1484013096 instance=ExtResource("1_0gyru")]
 metadata/StartPos = Vector3(0, 10, 0)
+metadata/SelfControl = false
 
 [node name="cars" type="Node3D" parent="." unique_id=2088889688]
 
@@ -648,3 +649,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13098145, 8.362549, -0.5764
 shape = SubResource("BoxShape3D_g1hc3")
 
 [connection signal="body_entered" from="cars/car/crash" to="cars/car" method="_on_crash_body_entered"]
+[connection signal="body_entered" from="cars/car/crashPlayer" to="cars/car" method="_on_crash_player_body_entered"]

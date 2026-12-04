@@ -2,12 +2,12 @@ extends Node3D
 
 @onready var car: Node3D = $cars/car
 @onready var cars: Node3D = $cars
-
+var dead = false
 func _ready() -> void:
 	make_cars()
 func make_cars():
 	while true:
-		await get_tree().create_timer(0.25).timeout
+		await get_tree().create_timer(0.5).timeout
 		var dub = car.duplicate()
 		cars.add_child(dub)
 		var pos = snappedi(randi_range(-8,8), 3)
