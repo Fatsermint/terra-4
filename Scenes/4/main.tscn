@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://yg4puxho81q7" path="res://Scenes/other/player.tscn" id="1_0gyru"]
 [ext_resource type="Script" uid="uid://d1ewaueqf0wuu" path="res://Scenes/4/main.gd" id="1_1f3ah"]
 [ext_resource type="Script" uid="uid://ji2tg6ucbgut" path="res://Scenes/4/car.gd" id="1_u7bq2"]
+[ext_resource type="Texture2D" uid="uid://pp3aa3hn2c0b" path="res://Assets/Levels/4/Effect_4.png" id="4_21rwx"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0gyru"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -537,11 +538,11 @@ size = Vector3(100, 0.5, 100)
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="map/CSGCombiner3D" unique_id=964635217]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
-size = Vector3(22, 0.2, 100)
+size = Vector3(40, 0.2, 100)
 material = SubResource("StandardMaterial3D_bofya")
 
 [node name="CharacterBody3D" parent="." unique_id=1484013096 instance=ExtResource("1_0gyru")]
-metadata/StartPos = Vector3(0, 10, 0)
+metadata/StartPos = Vector3(30, 10, 0)
 metadata/SelfControl = false
 
 [node name="cars" type="Node3D" parent="." unique_id=2088889688]
@@ -647,6 +648,38 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -26.057373)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="cars/car/crashPlayer" unique_id=1752583468]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13098145, 8.362549, -0.57647705)
 shape = SubResource("BoxShape3D_g1hc3")
+
+[node name="crashPlayer" type="Area3D" parent="cars/car/crashPlayer" unique_id=1904434192]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -26.057373)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="cars/car/crashPlayer/crashPlayer" unique_id=711318908]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13098145, 8.362549, -0.57647705)
+shape = SubResource("BoxShape3D_g1hc3")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=658840671]
+
+[node name="blood" type="Control" parent="CanvasLayer" unique_id=1654062808]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/blood" unique_id=1989850155]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 768.0
+offset_bottom = 432.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.6, 0.6)
+offset_transform_enabled = true
+texture = ExtResource("4_21rwx")
 
 [connection signal="body_entered" from="cars/car/crash" to="cars/car" method="_on_crash_body_entered"]
 [connection signal="body_entered" from="cars/car/crashPlayer" to="cars/car" method="_on_crash_player_body_entered"]

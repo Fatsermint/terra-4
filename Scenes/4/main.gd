@@ -9,19 +9,19 @@ func _ready() -> void:
 	make_cars()
 func make_cars():
 	while true:
-		await get_tree().create_timer(0.5).timeout
+		await get_tree().create_timer(0.25).timeout
 		var dub = car.duplicate()
 		cars.add_child(dub)
-		var pos = snappedi(randi_range(-8,8), 3)
+		var pos = snappedi(randi_range(-18,18), 3)
 		dub.global_position = Vector3(pos,0.675,50)
 		dub.set_meta("Speed", randi_range(10,15)+ pos*0.2)
 		dub.set_meta("Driving", true)
 		dub.visible = true
 
-	
 func die():
 	dead = true
 	var player = get_tree().get_first_node_in_group("player")
 	player.set_meta("SelfControl", false)
+	$CanvasLayer/blood.show()
 func get_status():
 	return dead
