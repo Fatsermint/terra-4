@@ -24,14 +24,14 @@ func focus(focus):
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _on_button_pressed() -> void:
-
+	print("Ahaa")
 	if line_edit.text == password:
 		home_screen.visible = false
 		desktop.visible = true
+		home_screen.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	else:
 		line_edit.text = ""
 func _on_area_3d_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
-	print("Aaaaaa")
 	if event is InputEventMouse:
 		var localPos = $"../..".to_local(event_position)
 		var size = $"../..".get_item_rect().size * $"../..".pixel_size
@@ -42,3 +42,11 @@ func _on_area_3d_input_event(camera: Node, event: InputEvent, event_position: Ve
 func _on_button_lock_pressed() -> void:
 	desktop.visible = false
 	home_screen.visible = true
+
+func _on_button_settings_pressed() -> void:
+	print("settings")
+
+
+func _on_button_car_game_pressed() -> void:
+	print("joo")
+	GlobalScript.ChangeScene("uid://dfecdga3e26gg", 0.5)

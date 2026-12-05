@@ -14,6 +14,7 @@ func _on_click():
 				player.sit(child.global_position, Vector3(-2.75, 2, -3.5))
 func _ready() -> void:
 	var player = get_tree().get_first_node_in_group("player")
+	await get_tree().create_timer(0.5).timeout
 	
 	player.eyes(false)
 	
