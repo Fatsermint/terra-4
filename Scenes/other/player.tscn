@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c1iq5s8vu3wj3" path="res://Script/levels/other/player.gd" id="1_hg0vu"]
 [ext_resource type="Script" uid="uid://c83lve5x5srlq" path="res://Script/levels/other/playerScreenItemUI.gd" id="2_nt2dv"]
+[ext_resource type="Script" uid="uid://bmfnboj01umqu" path="res://Scenes/other/command.gd" id="3_nt2dv"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g1hc3"]
 radius = 0.16552734
@@ -204,3 +205,26 @@ color = Color(0, 0, 0, 1)
 root_node = NodePath("../..")
 libraries/ = SubResource("AnimationLibrary_vgqql")
 speed_scale = 0.1
+
+[node name="Command" type="LineEdit" parent="." unique_id=1657504347]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -48.0
+offset_right = 279.0
+grow_vertical = 0
+script = ExtResource("3_nt2dv")
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="Command" unique_id=1125305280]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -71.0
+offset_right = 40.0
+offset_bottom = -48.0
+grow_vertical = 0
+vertical_alignment = 2
+
+[connection signal="text_submitted" from="Command" to="Command" method="_on_text_submitted"]

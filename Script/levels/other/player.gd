@@ -28,6 +28,11 @@ func _physics_process(delta: float) -> void:
 	JUMP_VELOCITY = self.get_meta("JumpVelocity")
 	SENSITIVITY = self.get_meta("Sensitivity")
 	
+	if Input.is_action_just_pressed("command"):
+		$Command.visible = true
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		self.set_meta("RotateHead", false)
+		
 	
 	if Input.is_action_just_pressed("escape") and self.get_meta("Sitting", true) == true:
 			var tween = create_tween()
