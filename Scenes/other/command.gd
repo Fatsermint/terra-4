@@ -72,7 +72,6 @@ func update_recommended(text):
 	else:
 		
 		for i in commands[CommandLineTextSaved][propertyCount -1 ]:
-			print(i, "73")
 			label.text += str(i)
 		label.text += "\n"
 func _on_text_changed(new_text: String) -> void:

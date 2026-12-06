@@ -22,6 +22,6 @@ func _on_click():
 				
 func _process(delta: float) -> void:
 	var player = get_tree().get_first_node_in_group("player")
-	
-	if player.get_meta("Sitting") == false:
-		self.set_meta("sit", true)
+	if player and player.has_meta("Sitting"):
+		if player.get_meta("Sitting") == false:
+			self.set_meta("sit", true)
