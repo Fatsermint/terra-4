@@ -8,6 +8,7 @@ func action():
 	player.set_meta("RotateHead", false)
 	player.set_meta("SelfControl", false)
 	animation.play("hold")
+	player.eyes(false)
 	camera.current = true
 	$AnimationPlayer.play("ice_drop")
 	GlobalScript.ChangeScene("uid://r2apln1uwkqd",2)

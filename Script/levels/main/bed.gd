@@ -19,7 +19,7 @@ func _ready() -> void:
 		await get_tree().create_timer(0.5).timeout
 		player.eyes(false)
 		_on_click()
-		await get_tree().create_timer(0.5).timeout
+		await get_tree().create_timer(2).timeout
 		player.eyes(true)
 	
 func _process(delta: float) -> void:

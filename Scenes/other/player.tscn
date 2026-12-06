@@ -207,6 +207,7 @@ libraries/ = SubResource("AnimationLibrary_vgqql")
 speed_scale = 0.1
 
 [node name="Command" type="LineEdit" parent="." unique_id=1657504347]
+visible = false
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0

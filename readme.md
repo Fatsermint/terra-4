@@ -32,7 +32,6 @@ I made this project to learn Godot and learn how to make 3d models with Blender
 -Applications to computer
 -Money
 -Outside world
--Start screen
 -Bathroom to house
 -Phone?
 -Npcs
@@ -45,3 +44,11 @@ I made this project to learn Godot and learn how to make 3d models with Blender
 -Fixed sitting
 -Added chair
 -Added plate
+
+### Car Game Update
+-Added new level (car game)
+-Added cheat commands
+-Added sticky note to computer
+-Added snow effect
+-Added start screen
+-Fixed small bugs

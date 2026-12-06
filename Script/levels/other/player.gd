@@ -33,10 +33,13 @@ func _physics_process(delta: float) -> void:
 			$Command.visible = false
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 			self.set_meta("RotateHead", true)
+			self.set_meta("SelfControl", false)
 		else:
 			$Command.visible = true
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 			self.set_meta("RotateHead", false)
+			self.set_meta("SelfControl", true)
+			
 		
 	
 	if Input.is_action_just_pressed("escape") and self.get_meta("Sitting", true) == true:
