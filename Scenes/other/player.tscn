@@ -227,4 +227,5 @@ offset_bottom = -48.0
 grow_vertical = 0
 vertical_alignment = 2
 
+[connection signal="text_changed" from="Command" to="Command" method="_on_text_changed"]
 [connection signal="text_submitted" from="Command" to="Command" method="_on_text_submitted"]
