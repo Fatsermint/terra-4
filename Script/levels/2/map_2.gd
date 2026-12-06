@@ -13,7 +13,6 @@ func _ready() -> void:
 	player.set_meta("Speed", 9)
 	player.set_meta("JumpVelocity", 9)
 	player.set_meta("Sensitivity", 0.0025)
-	print(finishLoc)
 	await showText("Hahaha...   You silly litle bean.. You are stuck here FOREVER >:D")
 	await showText("..If you don't find a way out")
 	await showText("so get to jumping >:D")

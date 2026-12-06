@@ -22,7 +22,7 @@ func _on_click():
 func _input(event: InputEvent) -> void:
 	
 	var player = get_tree().get_first_node_in_group("player")
-	print(player)
+
 	if player.get_meta("Screen") == true and event is InputEventKey:
 		sub_viewport.push_input(event)
 		get_viewport().set_input_as_handled()

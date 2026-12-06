@@ -12,3 +12,7 @@ func action():
 	$AnimationPlayer.play("ice_drop")
 	GlobalScript.ChangeScene("uid://r2apln1uwkqd",2)
 	self.queue_free()
+func _on_see():
+	pass
+func _on_click():
+	pass

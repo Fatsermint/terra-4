@@ -29,9 +29,14 @@ func _physics_process(delta: float) -> void:
 	SENSITIVITY = self.get_meta("Sensitivity")
 	
 	if Input.is_action_just_pressed("command"):
-		$Command.visible = true
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-		self.set_meta("RotateHead", false)
+		if $Command.visible:
+			$Command.visible = false
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+			self.set_meta("RotateHead", true)
+		else:
+			$Command.visible = true
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+			self.set_meta("RotateHead", false)
 		
 	
 	if Input.is_action_just_pressed("escape") and self.get_meta("Sitting", true) == true:
@@ -86,7 +91,7 @@ func banana_slip():
 	self.set_meta("SelfControl", false)
 	animationPlayer.play("banana_slip")
 	await animationPlayer.animation_finished
-	print("read")
+
 	eye_colorRect.visible = true
 	GlobalScript.ChangeScene("uid://dx20012i7mklj", 1.5)
 func sit(pos, upValue):

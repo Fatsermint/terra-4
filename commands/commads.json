@@ -1,3 +1,4 @@
 {
-	"Move":["Position", "What"]
+	"Move":["Position", "Object"],
+	"Scene":["Scene"]
 }
