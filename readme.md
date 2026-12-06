@@ -14,6 +14,8 @@ I will keep updating this game.
 E   Do (ex. open a door, sit, switch the light)
 WASD    Move
 Mouse   Move head
+-       Open Cheats
+esc     get up (ex. bed or couch)
 ## See this project with your own eyes
 If you want to see this project just go to https://fatsermint.github.io/terra-4/ 
 ## Models
@@ -28,6 +30,7 @@ I made this project to learn Godot and learn how to make 3d models with Blender
 -Main level
 -Banana parkour
 -Thin ice
+-Car Game
 ## Thins to be added
 -Applications to computer
 -Money

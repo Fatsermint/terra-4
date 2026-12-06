@@ -16,10 +16,7 @@ func _ready() -> void:
 	var player = get_tree().get_first_node_in_group("player")
 	
 	if player:
-		await get_tree().create_timer(0.5).timeout
-		player.eyes(false)
 		_on_click()
-		await get_tree().create_timer(2).timeout
 		player.eyes(true)
 	
 func _process(delta: float) -> void:
