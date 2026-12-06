@@ -48,5 +48,4 @@ func _on_button_settings_pressed() -> void:
 
 
 func _on_button_car_game_pressed() -> void:
-	print("joo")
-	GlobalScript.ChangeScene("uid://dfecdga3e26gg", 0.5)
+	GlobalScript.ChangeScene("uid://dfecdga3e26gg", 0)

@@ -11,7 +11,6 @@
 [ext_resource type="Script" uid="uid://b1nhqek3mttgg" path="res://Scenes/main/monitor.gd" id="8_ylbdi"]
 [ext_resource type="Script" uid="uid://5tibr4gcnssh" path="res://Scenes/main/monitor_screen.gd" id="9_d3bvj"]
 [ext_resource type="Script" uid="uid://bnf1cxbr1ft8k" path="res://Scenes/main/chair.gd" id="10_jjook"]
-[ext_resource type="Texture2D" uid="uid://dvf7t55722em2" path="res://Assets/Levels/4/car.png" id="11_lr0pd"]
 [ext_resource type="Script" uid="uid://cxjuwts3pug3w" path="res://Scenes/main/clock.gd" id="12_qsr66"]
 [ext_resource type="Script" uid="uid://b6hfnqdqkv1hn" path="res://Scenes/main/ice.gd" id="12_ttkdh"]
 
@@ -3718,6 +3717,7 @@ layout_mode = 2
 text = "Enter"
 
 [node name="Desktop" type="GridContainer" parent="CSGCombiner3D/House/Furniture/monitor/Sprite3D/SubViewport/monitorScreen" unique_id=845311753]
+visible = false
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -3726,16 +3726,7 @@ theme_override_constants/v_separation = 40
 
 [node name="Button3" type="Button" parent="CSGCombiner3D/House/Furniture/monitor/Sprite3D/SubViewport/monitorScreen/Desktop" unique_id=275278348]
 layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-
-[node name="TextureRect" type="TextureRect" parent="CSGCombiner3D/House/Furniture/monitor/Sprite3D/SubViewport/monitorScreen/Desktop/Button3" unique_id=1311968767]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-scale = Vector2(0.049, 0.049)
-mouse_filter = 2
-texture = ExtResource("11_lr0pd")
+text = "Car Game"
 
 [node name="Button" type="Button" parent="CSGCombiner3D/House/Furniture/monitor/Sprite3D/SubViewport/monitorScreen/Desktop" unique_id=2113641322]
 layout_mode = 2
