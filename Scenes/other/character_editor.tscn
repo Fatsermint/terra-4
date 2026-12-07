@@ -15,6 +15,9 @@ background_mode = 2
 sky = SubResource("Sky_y7kb6")
 glow_enabled = true
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g1hc3"]
+roughness = 0.0
+
 [node name="Node3D" type="Node3D" unique_id=2116443006]
 script = ExtResource("1_qawl1")
 
@@ -186,6 +189,13 @@ render_target_update_mode = 4
 [node name="Camera3D" type="Camera3D" parent="Control2/BoxContainer/HBoxContainer/SubViewportContainer/SubViewport/may_character" unique_id=1628526194]
 transform = Transform3D(1, 0, 0, 0, 0.98927236, 0.14608303, 0, -0.14608303, 0.98927236, 0, 1.285, 1.912)
 fov = 60.0
+
+[node name="map" type="Node3D" parent="Control2/BoxContainer/HBoxContainer/SubViewportContainer/SubViewport/may_character" unique_id=1371816783]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Control2/BoxContainer/HBoxContainer/SubViewportContainer/SubViewport/may_character/map" unique_id=1728130375]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25360107, 0)
+size = Vector3(1, 0.49279785, 1)
+material = SubResource("StandardMaterial3D_g1hc3")
 
 [connection signal="gui_input" from="Control2/BoxContainer/HBoxContainer2/MarginContainer/VBoxContainer/Body/Control/ColorRect" to="." method="_on_color_rect_gui_input_skin"]
 [connection signal="gui_input" from="Control2/BoxContainer/HBoxContainer2/MarginContainer/VBoxContainer/Shirt/Control/ColorRect" to="." method="_on_color_rect_gui_input_shirt"]

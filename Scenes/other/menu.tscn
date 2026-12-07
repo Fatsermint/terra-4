@@ -119,5 +119,10 @@ text = "Start Game"
 layout_mode = 2
 text = "Readme"
 
+[node name="Button3" type="Button" parent="Control/TextureRect/VBoxContainer" unique_id=508149393]
+layout_mode = 2
+text = "Skin Editor"
+
 [connection signal="pressed" from="Control/TextureRect/VBoxContainer/Button" to="." method="_on_button_star_pressed"]
 [connection signal="pressed" from="Control/TextureRect/VBoxContainer/Button2" to="." method="_on_button_readme_pressed"]
+[connection signal="pressed" from="Control/TextureRect/VBoxContainer/Button3" to="." method="_on_button_skin_editor_pressed"]

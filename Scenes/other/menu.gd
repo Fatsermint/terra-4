@@ -15,3 +15,7 @@ func _on_button_star_pressed() -> void:
 func playAnimation():
 	
 	animation_player.play("idle")
+
+
+func _on_button_skin_editor_pressed() -> void:
+	GlobalScript.ChangeScene("uid://bo5qyjm4g3ngu", 0)
