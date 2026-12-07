@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c4inojudb15wk"]
+
+[ext_resource type="Texture2D" uid="uid://bfouulsx6wng" path="res://Assets/characters/may_character_Skin Base Color.png" id="1_ey1ra"]
+
+[resource]
+resource_name = "Skin"
+cull_mode = 2
+albedo_texture = ExtResource("1_ey1ra")
+metadata/_gltf_primary_texture_coord = 0

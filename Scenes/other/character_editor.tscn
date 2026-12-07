@@ -1,0 +1,194 @@
+[gd_scene format=3 uid="uid://bo5qyjm4g3ngu"]
+
+[ext_resource type="PackedScene" uid="uid://dl52ljuvwf6rt" path="res://Assets/characters/may_character.glb" id="1_5h016"]
+[ext_resource type="Script" uid="uid://be2vjjvvbcy" path="res://Scenes/other/character_editor.gd" id="1_qawl1"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_qawl1"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_y7kb6"]
+sky_material = SubResource("ProceduralSkyMaterial_qawl1")
+
+[sub_resource type="Environment" id="Environment_6grmx"]
+background_mode = 2
+sky = SubResource("Sky_y7kb6")
+glow_enabled = true
+
+[node name="Node3D" type="Node3D" unique_id=2116443006]
+script = ExtResource("1_qawl1")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=103686227]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25000003, 0.4670343, -0.52200437, 0.7137159, -0.17854701, 0.7348547, 0.6543008, 0, 3.233915, 1.336237)
+shadow_enabled = true
+sky_mode = 2
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1221631559]
+environment = SubResource("Environment_6grmx")
+
+[node name="Control2" type="Control" parent="." unique_id=2128795566]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BoxContainer" type="BoxContainer" parent="Control2" unique_id=502102130]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Control2/BoxContainer" unique_id=2127987269]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="Control2/BoxContainer/HBoxContainer2" unique_id=1653425164]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 64
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control2/BoxContainer/HBoxContainer2/MarginContainer" unique_id=2026754914]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Body" type="HBoxContainer" parent="Control2/BoxContainer/HBoxContainer2/MarginContainer/VBoxContainer" unique_id=1766706583]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 64
+
+[node name="Label" type="Label" parent="Control2/BoxContainer/HBoxContainer2/MarginContainer/VBoxContainer/Body" unique_id=1938024953]
+layout_mode = 2
+theme_override_font_sizes/font_size = 55
+text = "Skin Color"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Control" type="Control" parent="Control2/BoxContainer/HBoxContainer2/MarginContainer/VBoxContainer/Body" unique_id=1789371693]
+layout_mode = 2
+size_flags_horizontal = 10
+
+[node name="ColorRect" type="ColorRect" parent="Control2/BoxContainer/HBoxContainer2/MarginContainer/VBoxContainer/Body/Control" unique_id=2962642]
+layout_mode = 0
+offset_left = -64.0
+offset_right = 47.0
+offset_bottom = 84.0
+size_flags_horizontal = 10
+offset_transform_enabled = true
+
+[node name="Shirt" type="HBoxContainer" parent="Control2/BoxContainer/HBoxContainer2/MarginContainer/VBoxContainer" unique_id=697570822]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 64
+
+[node name="Label" type="Label" parent="Control2/BoxContainer/HBoxContainer2/MarginContainer/VBoxContainer/Shirt" unique_id=576648250]
+layout_mode = 2
+theme_override_font_sizes/font_size = 55
+text = "Shirt Color"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Control" type="Control" parent="Control2/BoxContainer/HBoxContainer2/MarginContainer/VBoxContainer/Shirt" unique_id=1664141686]
+layout_mode = 2
+size_flags_horizontal = 10
+
+[node name="ColorRect" type="ColorRect" parent="Control2/BoxContainer/HBoxContainer2/MarginContainer/VBoxContainer/Shirt/Control" unique_id=1233043498]
+layout_mode = 0
+offset_left = -64.0
+offset_right = 47.0
+offset_bottom = 84.0
+size_flags_horizontal = 10
+offset_transform_enabled = true
+
+[node name="Pants" type="HBoxContainer" parent="Control2/BoxContainer/HBoxContainer2/MarginContainer/VBoxContainer" unique_id=1479133778]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 64
+
+[node name="Label" type="Label" parent="Control2/BoxContainer/HBoxContainer2/MarginContainer/VBoxContainer/Pants" unique_id=563935899]
+layout_mode = 2
+theme_override_font_sizes/font_size = 55
+text = "Pants Color"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Control" type="Control" parent="Control2/BoxContainer/HBoxContainer2/MarginContainer/VBoxContainer/Pants" unique_id=1997658053]
+layout_mode = 2
+size_flags_horizontal = 10
+
+[node name="ColorRect" type="ColorRect" parent="Control2/BoxContainer/HBoxContainer2/MarginContainer/VBoxContainer/Pants/Control" unique_id=50920182]
+layout_mode = 0
+offset_left = -64.0
+offset_right = 47.0
+offset_bottom = 84.0
+size_flags_horizontal = 10
+offset_transform_enabled = true
+
+[node name="Shoe" type="HBoxContainer" parent="Control2/BoxContainer/HBoxContainer2/MarginContainer/VBoxContainer" unique_id=727734525]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 64
+
+[node name="Label" type="Label" parent="Control2/BoxContainer/HBoxContainer2/MarginContainer/VBoxContainer/Shoe" unique_id=193319214]
+layout_mode = 2
+theme_override_font_sizes/font_size = 55
+text = "Shoe Color"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Control" type="Control" parent="Control2/BoxContainer/HBoxContainer2/MarginContainer/VBoxContainer/Shoe" unique_id=104684496]
+layout_mode = 2
+size_flags_horizontal = 10
+
+[node name="ColorRect" type="ColorRect" parent="Control2/BoxContainer/HBoxContainer2/MarginContainer/VBoxContainer/Shoe/Control" unique_id=1088060733]
+layout_mode = 0
+offset_left = -64.0
+offset_right = 47.0
+offset_bottom = 84.0
+size_flags_horizontal = 10
+offset_transform_enabled = true
+
+[node name="Control" type="Control" parent="Control2/BoxContainer/HBoxContainer2/MarginContainer/VBoxContainer" unique_id=1389201591]
+layout_mode = 2
+
+[node name="ColorPicker" type="ColorPicker" parent="Control2/BoxContainer/HBoxContainer2/MarginContainer/VBoxContainer/Control" unique_id=996955831]
+layout_mode = 0
+offset_top = -4.0
+offset_right = 444.0
+offset_bottom = 260.0
+scale = Vector2(0.7, 0.7)
+sampler_visible = false
+color_modes_visible = false
+sliders_visible = false
+hex_visible = false
+presets_visible = false
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control2/BoxContainer" unique_id=1501557047]
+layout_mode = 2
+offset_transform_enabled = true
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="Control2/BoxContainer/HBoxContainer" unique_id=1081758106]
+layout_mode = 2
+
+[node name="SubViewport" type="SubViewport" parent="Control2/BoxContainer/HBoxContainer/SubViewportContainer" unique_id=21198156]
+handle_input_locally = false
+size = Vector2i(576, 648)
+render_target_update_mode = 4
+
+[node name="may_character" parent="Control2/BoxContainer/HBoxContainer/SubViewportContainer/SubViewport" unique_id=356753943 instance=ExtResource("1_5h016")]
+
+[node name="Camera3D" type="Camera3D" parent="Control2/BoxContainer/HBoxContainer/SubViewportContainer/SubViewport/may_character" unique_id=1628526194]
+transform = Transform3D(1, 0, 0, 0, 0.98927236, 0.14608303, 0, -0.14608303, 0.98927236, 0, 1.285, 1.912)
+fov = 60.0
+
+[connection signal="gui_input" from="Control2/BoxContainer/HBoxContainer2/MarginContainer/VBoxContainer/Body/Control/ColorRect" to="." method="_on_color_rect_gui_input_skin"]
+[connection signal="gui_input" from="Control2/BoxContainer/HBoxContainer2/MarginContainer/VBoxContainer/Shirt/Control/ColorRect" to="." method="_on_color_rect_gui_input_shirt"]
+[connection signal="gui_input" from="Control2/BoxContainer/HBoxContainer2/MarginContainer/VBoxContainer/Pants/Control/ColorRect" to="." method="_on_color_rect_gui_input_pants"]
+[connection signal="gui_input" from="Control2/BoxContainer/HBoxContainer2/MarginContainer/VBoxContainer/Shoe/Control/ColorRect" to="." method="_on_color_rect_gui_input_shoe"]
+[connection signal="color_changed" from="Control2/BoxContainer/HBoxContainer2/MarginContainer/VBoxContainer/Control/ColorPicker" to="." method="_on_color_picker_color_changed"]
