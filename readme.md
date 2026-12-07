@@ -2,7 +2,7 @@
 ## Game where you need to get the water cup BUT it isn't as easy as you think >:D
 ![alt text](image.png)
 ## Goal
-Get water but there comes side quests (I only coded two)
+Get water but there comes side quests (I only coded three)
 ## AI
 I only used AI to help me with problems and not to generate code.
 ## Bugs
