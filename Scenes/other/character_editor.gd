@@ -4,6 +4,7 @@ const PANTS = preload("uid://dtfsx1fkpofe4")
 const SHIRT = preload("uid://ckj7dg7dlmkt4")
 const SHOES = preload("uid://bah610546vcb")
 const SKIN = preload("uid://c4inojudb15wk")
+@onready var animation_player: AnimationPlayer = $Control2/BoxContainer/HBoxContainer/SubViewportContainer/SubViewport/may_character/AnimationPlayer2
 
 @onready var control_color: Control = $Control2/BoxContainer/HBoxContainer2/MarginContainer/VBoxContainer/Control
 @onready var shoe: HBoxContainer = $Control2/BoxContainer/HBoxContainer2/MarginContainer/VBoxContainer/Shoe
@@ -11,7 +12,7 @@ const SKIN = preload("uid://c4inojudb15wk")
 #region things
 func _ready() -> void:
 	control_color.hide()
-
+	animation_player.play("idle")
 func _on_color_rect_gui_input_pants(event: InputEvent) -> void:
 	if "pressed" in event:
 		control_color.show()

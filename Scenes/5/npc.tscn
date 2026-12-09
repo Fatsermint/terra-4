@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dfinb307mw4jv"]
+
+[ext_resource type="Script" uid="uid://cppum8yhwf710" path="res://Scenes/5/npc.gd" id="1_nhy3n"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g1hc3"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_bofya"]
+
+[node name="npc" type="CharacterBody3D" unique_id=533379002]
+script = ExtResource("1_nhy3n")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1795868990]
+shape = SubResource("CapsuleShape3D_g1hc3")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1162980725]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1884921586]
+mesh = SubResource("CapsuleMesh_bofya")
+
+[connection signal="navigation_finished" from="NavigationAgent3D" to="." method="_on_navigation_agent_3d_navigation_finished"]
