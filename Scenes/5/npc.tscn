@@ -1,24 +1,87 @@
 [gd_scene format=3 uid="uid://dfinb307mw4jv"]
 
 [ext_resource type="Script" uid="uid://cppum8yhwf710" path="res://Scenes/5/npc.gd" id="1_nhy3n"]
+[ext_resource type="PackedScene" uid="uid://dl52ljuvwf6rt" path="res://Assets/characters/may_character.glb" id="2_nlway"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g1hc3"]
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_bofya"]
+radius = 0.3
+height = 1.7
 
 [node name="npc" type="CharacterBody3D" unique_id=533379002]
 collision_layer = 0
 script = ExtResource("1_nhy3n")
 
+[node name="may_character" parent="." unique_id=494698807 instance=ExtResource("2_nlway")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="Skeleton3D" parent="may_character/Armature" parent_id_path=PackedInt32Array(494698807, 1537613644) index="0" unique_id=1444289213]
+bones/0/position = Vector3(2.8724728, 1.30177, -94.5046)
+bones/0/rotation = Quaternion(-0.69274414, -0.022627516, 0.0316774, 0.720132)
+bones/1/rotation = Quaternion(-0.018684369, 0.01867224, 0.020469647, 0.99944144)
+bones/2/rotation = Quaternion(0.0174949, 0.024279302, -0.013363423, 0.99946284)
+bones/3/rotation = Quaternion(-0.02101533, 0.024969958, -0.017330103, 0.9993171)
+bones/4/rotation = Quaternion(-0.023741256, -0.0031933666, -0.02523483, 0.99939454)
+bones/5/rotation = Quaternion(-0.0064174063, -0.02271585, -0.010269681, 0.9996686)
+bones/7/rotation = Quaternion(-0.65608084, -0.38842458, 0.52765566, -0.3745181)
+bones/8/position = Vector3(-1.9840566e-06, 10.235353, -1.9463685e-05)
+bones/8/rotation = Quaternion(0.45545903, -0.018446313, -0.28446087, 0.84338534)
+bones/9/rotation = Quaternion(0.011348792, 8.883699e-05, 0.2225104, 0.97486424)
+bones/10/position = Vector3(2.681021e-07, 24.01475, 2.9998546e-06)
+bones/10/rotation = Quaternion(0.21880484, 0.38672906, 0.04173372, 0.8948874)
+bones/11/position = Vector3(-1.9453595, 2.4590356, 1.1011973e-05)
+bones/11/rotation = Quaternion(-0.02723844, 0.36331043, 0.18930958, 0.91182536)
+bones/12/position = Vector3(0.22038698, 2.4986906, -6.852051e-07)
+bones/12/rotation = Quaternion(0.1098806, -0.1473931, -0.30209067, 0.93538374)
+bones/13/position = Vector3(-0.500777, 2.2960072, -7.6888955e-06)
+bones/13/rotation = Quaternion(0.003933998, 0.12915322, 0.3236936, 0.93729746)
+bones/14/position = Vector3(0.2803784, 2.0184016, -1.453971e-05)
+bones/14/rotation = Quaternion(0.00027416606, 0.0019857981, -0.00015454872, 0.99999803)
+bones/15/position = Vector3(-3.1575105e-06, 5.0428157, 7.689629e-06)
+bones/15/rotation = Quaternion(0.023844445, 0.07801109, -0.017860077, 0.9965073)
+bones/16/position = Vector3(-3.170967e-05, 3.8784363, 5.3017047e-06)
+bones/16/rotation = Quaternion(0.1526781, -0.0009114516, -0.014129827, 0.9881746)
+bones/17/position = Vector3(0.0007572174, 3.0971608, -5.369984e-06)
+bones/17/rotation = Quaternion(0.03930804, -0.00023972378, -0.00034302505, 0.99922705)
+bones/18/position = Vector3(-0.0007198557, 2.5874953, -3.1721218e-05)
+bones/18/rotation = Quaternion(-2.5485504e-06, 0.001528504, -8.304981e-06, 0.9999988)
+bones/19/rotation = Quaternion(0.618127, -0.38006234, 0.5051924, 0.46717486)
+bones/20/position = Vector3(5.182502e-07, 10.235337, -1.799684e-05)
+bones/20/rotation = Quaternion(0.44892085, -0.055409785, -0.06580903, 0.8894206)
+bones/21/rotation = Quaternion(0.018129833, -8.935856e-05, -0.35975215, 0.9328718)
+bones/22/rotation = Quaternion(0.021062803, -0.17944689, -0.081351615, 0.980172)
+bones/23/position = Vector3(1.5370172, 2.8401763, -4.954836e-07)
+bones/23/rotation = Quaternion(0.16117007, -0.1642724, -0.4537869, 0.86088115)
+bones/24/position = Vector3(-1.0477437, 2.3615406, -7.954684e-06)
+bones/24/rotation = Quaternion(-0.08735712, -0.019821722, 0.54973245, 0.83052397)
+bones/25/position = Vector3(1.1373751, 2.0467985, 8.866116e-06)
+bones/25/rotation = Quaternion(0.012128044, 0.06961777, -0.39938217, 0.91405696)
+bones/26/position = Vector3(-0.08962281, 2.622437, 9.4816905e-06)
+bones/26/rotation = Quaternion(2.633476e-05, -0.0007606166, -3.7960235e-05, 0.9999997)
+bones/27/position = Vector3(3.5960168e-06, 5.8700414, -3.848043e-06)
+bones/27/rotation = Quaternion(0.18151365, 0.020017596, -0.025881713, 0.982844)
+bones/28/rotation = Quaternion(0.23606642, 0.0013707697, 0.023407822, 0.9714541)
+bones/29/position = Vector3(-0.0008584261, 2.879311, -1.8140636e-06)
+bones/29/rotation = Quaternion(0.15600042, 0.0024122512, 0.00065383624, 0.98775387)
+bones/30/position = Vector3(-0.0027396728, 2.4221, -2.7971412e-06)
+bones/30/rotation = Quaternion(1.6892507e-06, -0.0007400884, -6.432736e-05, 0.9999998)
+bones/31/rotation = Quaternion(0.030247433, 0.31444025, 0.9487953, 0.00025922063)
+bones/32/rotation = Quaternion(-0.16916543, -0.031004857, -0.013325999, 0.9850098)
+bones/33/rotation = Quaternion(0.5201316, 0.11345696, -0.024216674, 0.84617037)
+bones/34/rotation = Quaternion(0.40933987, -0.00011533113, 0.016992798, 0.9122237)
+bones/36/rotation = Quaternion(-0.13822879, -0.14229569, 0.97980964, 0.024856146)
+bones/37/rotation = Quaternion(-0.12739818, -0.08991368, 0.003845992, 0.9877603)
+bones/38/rotation = Quaternion(0.54534245, -0.15310279, 0.015384575, 0.82396865)
+bones/39/rotation = Quaternion(0.4564247, -0.019226968, -0.026794825, 0.8891506)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1795868990]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84999996, 0)
 shape = SubResource("CapsuleShape3D_g1hc3")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1162980725]
 target_desired_distance = 0.5
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1884921586]
-mesh = SubResource("CapsuleMesh_bofya")
-
 [connection signal="navigation_finished" from="NavigationAgent3D" to="." method="_on_navigation_agent_3d_navigation_finished"]
 [connection signal="target_reached" from="NavigationAgent3D" to="." method="_on_navigation_agent_3d_target_reached"]
 [connection signal="waypoint_reached" from="NavigationAgent3D" to="." method="_on_navigation_agent_3d_waypoint_reached"]
+
+[editable path="may_character"]
