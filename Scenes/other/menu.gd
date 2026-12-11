@@ -1,6 +1,7 @@
 extends Node3D
 
 @onready var animation_player: AnimationPlayer = $Control/SubViewport/Map/Camera3D/AnimationPlayer
+@onready var animation_player_npc: AnimationPlayer = $Control/SubViewport/may_character/AnimationPlayer
 
 func _ready() -> void:
 	playAnimation()
@@ -13,7 +14,7 @@ func _on_button_star_pressed() -> void:
 	GlobalScript.ChangeScene("uid://crwdlutrmqx0l", 0)
 
 func playAnimation():
-	
+	animation_player_npc.play("idle")
 	animation_player.play("idle")
 
 

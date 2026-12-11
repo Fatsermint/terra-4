@@ -15,14 +15,17 @@ func _physics_process(delta: float) -> void:
 	var nextLoc = navAgent.get_next_path_position()
 	var newVelocity = (nextLoc-curLoc).normalized() * speed 
 	velocity = newVelocity
-	look_at(player.global_position)
+	
 	print(currentState, "state")
 	match currentState:
 		STATES.WALKING:
 			animation_player.play("walk")
-			print("workds")
+			look_at(nextLoc)
+			
 		STATES.IDLE:
 			animation_player.play("idle")
+			look_at(curLoc)
+			
 
 	move_and_slide()
 	
