@@ -4020,7 +4020,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9)
 
 [node name="GPUParticles3D" type="GPUParticles3D" parent="Particles/Snow" unique_id=1263946540]
 amount = 100
-lifetime = 10.0
+lifetime = 15.0
 local_coords = true
 process_material = SubResource("ParticleProcessMaterial_7xwby")
 draw_pass_1 = SubResource("SphereMesh_7wj7r")

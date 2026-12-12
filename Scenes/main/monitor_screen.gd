@@ -24,7 +24,6 @@ func focus(focus):
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _on_button_pressed() -> void:
-	print("Ahaa")
 	if line_edit.text == password:
 		home_screen.visible = false
 		desktop.visible = true
@@ -44,7 +43,7 @@ func _on_button_lock_pressed() -> void:
 	home_screen.visible = true
 
 func _on_button_settings_pressed() -> void:
-	print("settings")
+	print("settings opened")
 
 
 func _on_button_car_game_pressed() -> void:

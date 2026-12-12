@@ -9,7 +9,8 @@ func _on_see():
 func _on_click():
 	pass
 func update_time():
-	
+	if get_tree() == null: return
+		
 	await get_tree().create_timer(0.01).timeout
 	minute.rotation_degrees.y -= 1
 	await get_tree().create_timer(0.1).timeout

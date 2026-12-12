@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://xki12pijfe3b"]
+
+[ext_resource type="PackedScene" uid="uid://yg4puxho81q7" path="res://Scenes/other/player.tscn" id="1_6gop6"]
+[ext_resource type="Script" uid="uid://cq7hjfreg0v34" path="res://Scenes/5/main.gd" id="1_pymec"]
+[ext_resource type="PackedScene" uid="uid://dfinb307mw4jv" path="res://Scenes/5/npc.tscn" id="3_0a2i2"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_nu7q5"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_elksr"]
+sky_material = SubResource("ProceduralSkyMaterial_nu7q5")
+
+[sub_resource type="Environment" id="Environment_71ytu"]
+background_mode = 2
+sky = SubResource("Sky_elksr")
+glow_enabled = true
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_bofya"]
+vertices = PackedVector3Array(-4.199999, 0.5298706, -2.8999996, -3.2999992, 0.5298706, -3, -3.2999992, 0.5298706, -24.5, -4.3999996, 0.5298706, -2.6000004, -29.5, 0.5298706, -24.5, -29.5, 0.5298706, -2.1000004, -4.3999996, 0.5298706, -2, -2.6999989, 0.5298706, -3, -2.3999996, 0.5298706, -2.7999992, -2.2999992, 0.5298706, -1.7999992, 29.5, 0.5298706, -1.7999992, 29.5, 0.5298706, -24.5, -29.5, 0.5298706, 2.2000008, -4.3999996, 0.5298706, 2.1000004, -2.2999992, 0.5298706, 1.8999996, 29.5, 0.5298706, 1.8999996, -2.6999989, 0.5298706, 3.1000004, -3.2999992, 0.5298706, 3.1000004, -3.2999992, 0.5298706, 24.5, -2.3999996, 0.5298706, 2.8999996, 29.5, 0.5298706, 24.5, -4.199999, 0.5298706, 3, -4.3999996, 0.5298706, 2.7000008, -29.5, 0.5298706, 24.5)
+polygons = [PackedInt32Array(2, 1, 0), PackedInt32Array(0, 3, 2), PackedInt32Array(2, 3, 4), PackedInt32Array(4, 3, 5), PackedInt32Array(5, 3, 6), PackedInt32Array(7, 1, 2), PackedInt32Array(8, 7, 2), PackedInt32Array(8, 2, 9), PackedInt32Array(9, 2, 10), PackedInt32Array(10, 2, 11), PackedInt32Array(13, 12, 6), PackedInt32Array(6, 12, 5), PackedInt32Array(9, 10, 14), PackedInt32Array(14, 10, 15), PackedInt32Array(18, 17, 16), PackedInt32Array(18, 16, 19), PackedInt32Array(19, 14, 18), PackedInt32Array(18, 14, 15), PackedInt32Array(18, 15, 20), PackedInt32Array(21, 17, 18), PackedInt32Array(21, 18, 22), PackedInt32Array(22, 18, 23), PackedInt32Array(22, 23, 12), PackedInt32Array(12, 13, 22)]
+cell_size = 0.1
+
+[node name="Node3D" type="Node3D" unique_id=1610430198]
+script = ExtResource("1_pymec")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=683345712]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=214871378]
+environment = SubResource("Environment_71ytu")
+
+[node name="CharacterBody3D" parent="." unique_id=1484013096 instance=ExtResource("1_6gop6")]
+metadata/StartPos = Vector3(0, 20, 0)
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=881410567]
+navigation_mesh = SubResource("NavigationMesh_bofya")
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="NavigationRegion3D" unique_id=500942219]
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="NavigationRegion3D/CSGCombiner3D" unique_id=423826374]
+size = Vector3(60, 0.5, 50)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="NavigationRegion3D/CSGCombiner3D/CSGBox3D" unique_id=1954230292]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3433228, 1.0298706, 0)
+size = Vector3(1, 5, 5)
+
+[node name="npc" parent="." unique_id=533379002 groups=["npc"] instance=ExtResource("3_0a2i2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9780314, 0.24999952, -6.168228)
+
+[node name="npc2" parent="." unique_id=1051311621 groups=["npc"] instance=ExtResource("3_0a2i2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9780314, 0.24999976, -1.768228)
+
+[node name="npc3" parent="." unique_id=204996781 groups=["npc"] instance=ExtResource("3_0a2i2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5780315, 0.2499997, -1.768228)
+
+[node name="npc4" parent="." unique_id=771627656 groups=["npc"] instance=ExtResource("3_0a2i2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9780314, 0.24999952, 0.63177204)
+
+[node name="npcLocations" type="Node3D" parent="." unique_id=275519564]
+
+[node name="1" type="Node3D" parent="npcLocations" unique_id=1355680602]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8.75)
+
+[node name="3" type="Node3D" parent="npcLocations" unique_id=1574616961]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.400001, 0, 0.34999943)
+
+[node name="2" type="Node3D" parent="npcLocations" unique_id=1546887987]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.3, 0, 1.1000004)
+
+[node name="4" type="Node3D" parent="npcLocations" unique_id=1726768473]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, 8.700001)
+
+[node name="5" type="Node3D" parent="npcLocations" unique_id=1763375775]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5999994, 0, -7.0999994)
+
+[node name="6" type="Node3D" parent="npcLocations" unique_id=1544777608]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5999994, 0, 6.4000006)
+
+[node name="7" type="Node3D" parent="npcLocations" unique_id=2142555579]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.7, 0, 2.7000005)

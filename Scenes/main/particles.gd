@@ -12,6 +12,8 @@ func _process(delta: float) -> void:
 
 func updatelocation():
 	var player = get_tree().get_first_node_in_group("player")
-
-	particles.global_position = player.global_position
-	particles.global_rotation.y = player.global_rotation.y
+	if player and player.has_meta("Sitting"):
+		while true:
+			await get_tree().create_timer(0.5).timeout
+			particles.global_position = player.global_position
+			particles.global_position.y += 20
