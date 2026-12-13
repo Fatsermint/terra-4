@@ -8,13 +8,13 @@ extends Node3D
 
 @onready var trash: Node3D = $trash
 var anger = 0
-var messages = ["", "Remember to clean", "Just Clean", "We are not paying for you tu just sit.", "You are fired"]
+var messages = ["", "Remember to clean", "Just Clean", "We are not paying for you tu just sit.","If you don't clean faster you are fired","Last warning", "You are fired"]
 func get_random_point():
 	var randomLoc = $npcLocations.get_children().pick_random().global_position
 	return randomLoc
 
 func _process(delta: float) -> void:
-	if trash.get_child_count() > 12 + anger * 3:
+	if trash.get_child_count() > 12 + anger * 4:
 		angryMessage()
 	
 func angryMessage():
