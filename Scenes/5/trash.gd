@@ -26,7 +26,8 @@ func changeParent() -> void:
 	var direction = (startPos - global_position).normalized()
 	child.reparent(get_tree().get_first_node_in_group("trashParent"), true)
 	dublicate_trash(child)
-
+	child.add_to_group("IntrestingObj")
+	child.dropped = true
 	child.freeze = false
 	child.global_position = startPos
 	child.apply_central_impulse(200 * direction)
@@ -35,5 +36,4 @@ func dublicate_trash(object):
 	var new = trashCanScene.instantiate()
 	self.add_child(new)
 	new.name = "trashCan"
-	print("dublicated")
 	

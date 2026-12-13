@@ -137,6 +137,7 @@ current = true
 
 [node name="RayCast3D" type="RayCast3D" parent="head/Camera3D" unique_id=237543499]
 target_position = Vector3(0, 0, -2)
+collision_mask = 513
 collide_with_areas = true
 debug_shape_custom_color = Color(0.9471994, 0.9471994, 0.9471994, 1)
 

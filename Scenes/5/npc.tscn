@@ -377,7 +377,6 @@ bone_idx = 10
 script = ExtResource("3_b0jxb")
 
 [node name="trashCan" parent="may_character/Armature/Skeleton3D/BoneAttachment3D/trash" unique_id=465503366 instance=ExtResource("4_b0jxb")]
-freeze = true
 
 [node name="AnimationPlayer" parent="may_character" index="1" unique_id=1550534210]
 libraries/godot = SubResource("AnimationLibrary_xu7w3")

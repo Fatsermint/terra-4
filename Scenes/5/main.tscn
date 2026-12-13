@@ -43,6 +43,7 @@ collision_layer = 17
 collision_mask = 17
 
 [node name="CSGBox3D" type="CSGBox3D" parent="NavigationRegion3D/CSGCombiner3D" unique_id=423826374]
+layers = 17
 size = Vector3(60, 0.5, 50)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="NavigationRegion3D/CSGCombiner3D/CSGBox3D" unique_id=1954230292]
@@ -51,6 +52,16 @@ size = Vector3(1, 5, 5)
 
 [node name="npc" parent="." unique_id=533379002 groups=["npc"] instance=ExtResource("3_0a2i2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9780314, 0.24999952, -6.168228)
+
+[node name="npc2" parent="." unique_id=1068010051 groups=["npc"] instance=ExtResource("3_0a2i2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9780314, 0.24999952, -6.168228)
+
+[node name="npc3" parent="." unique_id=2143456886 groups=["npc"] instance=ExtResource("3_0a2i2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9780314, 0.24999952, -6.168228)
+
+[node name="npc4" parent="." unique_id=1415500427 groups=["IntrestingObj", "npc"] instance=ExtResource("3_0a2i2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9780314, 0.24999952, -6.168228)
+metadata/Name = "Npc"
 
 [node name="npcLocations" type="Node3D" parent="." unique_id=275519564]
 
