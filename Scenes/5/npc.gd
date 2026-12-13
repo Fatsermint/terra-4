@@ -1,5 +1,6 @@
 extends CharacterBody3D
 
+@onready var trash: Node3D = $may_character/Armature/Skeleton3D/BoneAttachment3D/trash
 
 var trashTime = [5, 10]
 var speed = 2
@@ -50,12 +51,17 @@ func _on_navigation_agent_3d_navigation_finished() -> void:
 
 
 func _on_timer_trash_timeout() -> void:
-	print("works")
 	currentState = STATES.TRASH
+	trash.changeVisibility(true)
 	animation_player.play("godot/throw")
 	timer.wait_time = randf_range(trashTime[0], trashTime[1])
 	
 
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
+	print(anim_name)
 	if anim_name == "godot/throw":
 		currentState = STATES.IDLE
+		animation_player.play("idle")
+		
+func lift_object():
+	trash.changeParent()

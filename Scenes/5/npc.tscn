@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://cppum8yhwf710" path="res://Scenes/5/npc.gd" id="1_nhy3n"]
 [ext_resource type="PackedScene" uid="uid://dl52ljuvwf6rt" path="res://Assets/characters/may_character.glb" id="2_nlway"]
+[ext_resource type="Script" uid="uid://c72ylx6cy8ac7" path="res://Scenes/5/trash.gd" id="3_b0jxb"]
+[ext_resource type="PackedScene" uid="uid://515ytog1mlcl" path="res://Scenes/5/trash.tscn" id="4_b0jxb"]
 
 [sub_resource type="Animation" id="Animation_nlway"]
 resource_name = "throw"
@@ -292,6 +294,20 @@ tracks/40/path = NodePath("Armature/Skeleton3D:mixamorig_RightToe_End")
 tracks/40/interp = 1
 tracks/40/loop_wrap = true
 tracks/40/keys = PackedFloat32Array(0, 1, -2.095476e-08, -3.228197e-07, 2.1711458e-08, 1, 0.1, 1, -2.095476e-08, -3.228197e-07, 2.1711458e-08, 1, 0.2, 1, -2.095476e-08, -3.228197e-07, 2.1711458e-08, 1, 0.3, 1, -2.095476e-08, -3.228197e-07, 2.1711458e-08, 1, 0.4, 1, -2.095476e-08, -3.228197e-07, 2.1711458e-08, 1, 0.5, 1, -2.095476e-08, -3.228197e-07, 2.1711458e-08, 1)
+tracks/41/type = "method"
+tracks/41/imported = false
+tracks/41/enabled = true
+tracks/41/path = NodePath("..")
+tracks/41/interp = 1
+tracks/41/loop_wrap = true
+tracks/41/keys = {
+"times": PackedFloat32Array(0.5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"lift_object"
+}]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_xu7w3"]
 _data = {
@@ -322,7 +338,7 @@ bones/8/scale = Vector3(0.99999976, 0.9999998, 0.9999996)
 bones/9/position = Vector3(2.3899877e-06, 30.101591, 6.8659883e-06)
 bones/9/rotation = Quaternion(0.015071695, -0.0001592054, 0.25759628, 0.9661351)
 bones/9/scale = Vector3(0.9999999, 0.9999999, 1)
-bones/10/rotation = Quaternion(0.11204296, 0.10912593, -0.13249068, 0.9787666)
+bones/10/rotation = Quaternion(0.11204298, 0.109125935, -0.1324907, 0.9787667)
 bones/10/scale = Vector3(0.99999994, 0.9999997, 0.9999996)
 bones/11/rotation = Quaternion(0, 0, 0, 1)
 bones/12/rotation = Quaternion(0.020125035, 0.027956352, -0.30500212, 0.9517285)
@@ -353,6 +369,15 @@ bones/37/rotation = Quaternion(-0.15773089, 0.035150003, 0.016398309, 0.98672014
 bones/38/rotation = Quaternion(0.5032714, -0.06801795, 0.02914915, 0.860954)
 bones/39/rotation = Quaternion(0.32408422, 0.014785266, -0.0050655315, 0.9458991)
 
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="may_character/Armature/Skeleton3D" index="1" unique_id=1338606357]
+bone_name = "mixamorig_LeftHand"
+bone_idx = 10
+
+[node name="trash" type="Node3D" parent="may_character/Armature/Skeleton3D/BoneAttachment3D" unique_id=1022375744 groups=["trash"]]
+script = ExtResource("3_b0jxb")
+
+[node name="trashCan" parent="may_character/Armature/Skeleton3D/BoneAttachment3D/trash" unique_id=465503366 instance=ExtResource("4_b0jxb")]
+
 [node name="AnimationPlayer" parent="may_character" index="1" unique_id=1550534210]
 libraries/godot = SubResource("AnimationLibrary_xu7w3")
 
@@ -364,6 +389,7 @@ shape = SubResource("CapsuleShape3D_g1hc3")
 target_desired_distance = 0.5
 
 [node name="Timer" type="Timer" parent="." unique_id=1677149007]
+wait_time = 7.0
 autostart = true
 
 [connection signal="animation_finished" from="may_character/AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
