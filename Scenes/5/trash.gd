@@ -20,23 +20,20 @@ func changeParent() -> void:
 	if child == null:
 		push_error("Couldn't find child current")
 		return
+	child.gravity_scale = 1
+	child.scale = Vector3(1,1,1)
+	var startPos = child.global_position
+	var direction = (startPos - global_position).normalized()
+	child.reparent(get_tree().get_first_node_in_group("trashParent"), true)
 	dublicate_trash(child)
-	child.scale.y = 10
-	child.scale.x = 10
-	child.scale.z = 10
-	var direction = (child.global_position - global_position).normalized()
-	reparent(get_tree().get_first_node_in_group("trashParent"))
-	child.global_position = direction
-	child.apply_central_impulse(Vector3.ONE * 200000 * direction)
+
+	child.freeze = false
+	child.global_position = startPos
+	child.apply_central_impulse(200 * direction)
 	child = null
 func dublicate_trash(object):
-	match object.name:
-		"trashCan":
-			var new = trashCanScene.instantiate()
-			self.add_child(new)
-			new.name = "trashCan"
-			print(new, "38")
-	#var copy = object.dublicate()
+	var new = trashCanScene.instantiate()
+	self.add_child(new)
+	new.name = "trashCan"
+	print("dublicated")
 	
-	#$".".add_child(copy)
-	#copy.name = "trash"

@@ -52,15 +52,6 @@ size = Vector3(1, 5, 5)
 [node name="npc" parent="." unique_id=533379002 groups=["npc"] instance=ExtResource("3_0a2i2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9780314, 0.24999952, -6.168228)
 
-[node name="npc2" parent="." unique_id=1051311621 groups=["npc"] instance=ExtResource("3_0a2i2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9780314, 0.24999976, -1.768228)
-
-[node name="npc3" parent="." unique_id=204996781 groups=["npc"] instance=ExtResource("3_0a2i2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5780315, 0.2499997, -1.768228)
-
-[node name="npc4" parent="." unique_id=771627656 groups=["npc"] instance=ExtResource("3_0a2i2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9780314, 0.24999952, 0.63177204)
-
 [node name="npcLocations" type="Node3D" parent="." unique_id=275519564]
 
 [node name="1" type="Node3D" parent="npcLocations" unique_id=1355680602]
