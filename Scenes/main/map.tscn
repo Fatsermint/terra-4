@@ -4025,6 +4025,9 @@ local_coords = true
 process_material = SubResource("ParticleProcessMaterial_7xwby")
 draw_pass_1 = SubResource("SphereMesh_7wj7r")
 
+[node name="Node3D" type="Node3D" parent="." unique_id=1687376291]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5424676, 2.6086962, 3.1781673)
+
 [connection signal="input_event" from="CSGCombiner3D/House/Furniture/monitor/Sprite3D/Area3D" to="CSGCombiner3D/House/Furniture/monitor/Sprite3D/SubViewport/monitorScreen" method="_on_area_3d_input_event"]
 [connection signal="pressed" from="CSGCombiner3D/House/Furniture/monitor/Sprite3D/SubViewport/monitorScreen/HomeScreen/Button" to="CSGCombiner3D/House/Furniture/monitor/Sprite3D/SubViewport/monitorScreen" method="_on_button_pressed"]
 [connection signal="pressed" from="CSGCombiner3D/House/Furniture/monitor/Sprite3D/SubViewport/monitorScreen/Desktop/Button3" to="CSGCombiner3D/House/Furniture/monitor/Sprite3D/SubViewport/monitorScreen" method="_on_button_car_game_pressed"]

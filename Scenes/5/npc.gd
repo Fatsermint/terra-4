@@ -19,7 +19,7 @@ var pantsColor = [Color(0.0, 0.095, 0.22, 1.0), Color(0.227, 1.0, 0.2, 1.0)]
 
 
 func _ready() -> void:
-	
+
 	updateTargetLoc()
 	makeRandomCharacter()
 func makeRandomCharacter():

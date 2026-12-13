@@ -41,7 +41,7 @@ func do_command(tokens):
 				"4":
 					sceneUID = "uid://dfecdga3e26gg"
 					
-			GlobalScript.ChangeScene(sceneUID, 0)
+			GlobalScript.ChangeScene(sceneUID, 0, null)
 func load_data():
 	var file = FileAccess.open(path, FileAccess.READ)
 	assert(file.file_exists(path), "File doesn't exist")

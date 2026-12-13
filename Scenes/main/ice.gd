@@ -11,7 +11,8 @@ func action():
 	player.eyes(false)
 	camera.current = true
 	$AnimationPlayer.play("ice_drop")
-	GlobalScript.ChangeScene("uid://r2apln1uwkqd",2)
+	GlobalScript.ChangeScene("uid://r2apln1uwkqd",2, Vector3(0 ,3.2,-6.8))
+	await get_tree().create_timer(2).timeout
 	self.queue_free()
 func _on_see():
 	pass

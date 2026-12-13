@@ -96,7 +96,7 @@ func banana_slip():
 	await animationPlayer.animation_finished
 
 	eye_colorRect.visible = true
-	GlobalScript.ChangeScene("uid://dx20012i7mklj", 1.5)
+	GlobalScript.ChangeScene("uid://dx20012i7mklj", 1.5, Vector3(-2.5, 2.6, 3.1))
 func sit(pos, upValue):
 	if not upValue == null:
 		beforeSittingLoc = upValue
