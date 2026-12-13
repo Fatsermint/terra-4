@@ -13,9 +13,17 @@ I will keep updating this game.
 ## Controls
 E   Do (ex. open a door, sit, switch the light)
 WASD    Move
+<<<<<<< HEAD
 Mouse   Move head
 -       Open Cheats
 esc     get up (ex. bed or couch)
+=======
+Mouse   Move 
+-   Cheat Commands
+*   Quit game
+esc   (ex. leave bed)
+
+>>>>>>> cfb72de (Updated readme)
 ## See this project with your own eyes
 If you want to see this project just go to https://fatsermint.github.io/terra-4/ 
 ## Models
@@ -38,8 +46,19 @@ I made this project to learn Godot and learn how to make 3d models with Blender
 -Bathroom to house
 -Phone?
 -Npcs
--Actual character to player
 ## Update history
+
+### JOB Update
+-Added new level(cleaning)
+-Added character editor
+-Added scene between two scenes
+
+### Cars update
+-Added new level (cars)
+-Added cheat commands
+-Added start screen
+-Added sticky note
+-Fixed a lot of bugs
 
 ### Computer update
 -Added a computer
