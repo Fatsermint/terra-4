@@ -15,6 +15,10 @@ run/main_scene="uid://crwdlutrmqx0l"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[audio]
+
+general/text_to_speech=true
+
 [autoload]
 
 GlobalScript="*uid://dhh44btektqoy"

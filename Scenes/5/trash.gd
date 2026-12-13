@@ -32,6 +32,7 @@ func changeParent() -> void:
 	child.global_position = startPos
 	child.apply_central_impulse(200 * direction)
 	child = null
+
 func dublicate_trash(object):
 	var new = trashCanScene.instantiate()
 	self.add_child(new)
