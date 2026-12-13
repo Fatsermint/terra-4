@@ -23,6 +23,6 @@ func die():
 	var player = get_tree().get_first_node_in_group("player")
 	player.set_meta("SelfControl", false)
 	$CanvasLayer/blood.show()
-	GlobalScript.ChangeScene("uid://crwdlutrmqx0l", 5)
+	GlobalScript.ChangeScene("uid://crwdlutrmqx0l", 5,null,false)
 func get_status():
 	return dead

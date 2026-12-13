@@ -11,8 +11,8 @@ func _on_click():
 func update_time():
 	if get_tree() == null: return
 		
-	await get_tree().create_timer(0.01).timeout
-	minute.rotation_degrees.y -= 1
 	await get_tree().create_timer(0.1).timeout
-	hour.rotation_degrees.y -= 0.16666667
+	minute.rotation_degrees.y -= 10
+	await get_tree().create_timer(1).timeout
+	hour.rotation_degrees.y -= 1.6666667
 	update_time()
